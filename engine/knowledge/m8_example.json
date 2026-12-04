@@ -1,0 +1,63 @@
+{
+  "success": {
+    "result": {
+      "status": "SUCCESS",
+      "live": false,
+      "execution_authorized": false,
+      "events": [
+        "lock",
+        "modify",
+        "restore_state"
+      ],
+      "reason": "Desired value and original state verified"
+    },
+    "final_value": 1,
+    "final_state": 1
+  },
+  "failure_before": {
+    "result": {
+      "status": "FAILED_RECOVERED",
+      "live": false,
+      "execution_authorized": false,
+      "events": [
+        "lock",
+        "modify",
+        "recovery_restore_state"
+      ],
+      "reason": "modify"
+    },
+    "final_value": 0,
+    "final_state": 1
+  },
+  "failure_after": {
+    "result": {
+      "status": "FAILED_RECOVERED",
+      "live": false,
+      "execution_authorized": false,
+      "events": [
+        "lock",
+        "modify",
+        "recovery_value",
+        "recovery_restore_state"
+      ],
+      "reason": "modify"
+    },
+    "final_value": 0,
+    "final_state": 1
+  },
+  "recovery_failure": {
+    "result": {
+      "status": "FAILED_UNRESOLVED",
+      "live": false,
+      "execution_authorized": false,
+      "events": [
+        "lock",
+        "modify",
+        "recovery_value"
+      ],
+      "reason": "modify; recovery_value"
+    },
+    "final_value": 1,
+    "final_state": 0
+  }
+}

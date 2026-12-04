@@ -1,0 +1,28 @@
+test_enum (test_knowledge.Tests.test_enum) ... ok
+test_flags (test_knowledge.Tests.test_flags) ... ok
+test_provenance (test_knowledge.Tests.test_provenance) ... ok
+test_readonly (test_knowledge.Tests.test_readonly) ... ok
+test_relation (test_knowledge.Tests.test_relation) ... ok
+test_search (test_knowledge.Tests.test_search) ... ok
+test_summary (test_knowledge.Tests.test_summary) ... ok
+test_unknown (test_knowledge.Tests.test_unknown) ... ok
+test_bad_range (test_reasoning.ReasoningTests.test_bad_range) ... ok
+test_barred (test_reasoning.ReasoningTests.test_barred) ... ok
+test_bool_not_int (test_reasoning.ReasoningTests.test_bool_not_int) ... ok
+test_complex (test_reasoning.ReasoningTests.test_complex) ... ok
+test_enum (test_reasoning.ReasoningTests.test_enum) ... ok
+test_enum_invalid (test_reasoning.ReasoningTests.test_enum_invalid) ... ok
+test_null (test_reasoning.ReasoningTests.test_null) ... ok
+test_numeric (test_reasoning.ReasoningTests.test_numeric) ... ok
+test_range (test_reasoning.ReasoningTests.test_range) ... ok
+test_read (test_reasoning.ReasoningTests.test_read) ... ok
+test_readonly (test_reasoning.ReasoningTests.test_readonly) ... ok
+test_release (test_reasoning.ReasoningTests.test_release) ... ok
+test_restricted (test_reasoning.ReasoningTests.test_restricted) ... ok
+test_string (test_reasoning.ReasoningTests.test_string) ... ok
+test_unknown (test_reasoning.ReasoningTests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.365s
+
+OK

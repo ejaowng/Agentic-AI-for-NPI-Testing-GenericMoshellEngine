@@ -1,0 +1,241 @@
+{
+  "default": {
+    "status": "BLOCKED",
+    "reason": "No reviewed release-specific operational rule",
+    "proposal": {
+      "operation": "update",
+      "status": "PROPOSED",
+      "commands": [
+        "lt ^NRCellDU$",
+        "lpr ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$",
+        "lget ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ ^cellBarred$",
+        "lset ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ cellBarred 1",
+        "lget ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ ^cellBarred$"
+      ],
+      "execution_authorized": false,
+      "model_release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+      "runtime_verified": false,
+      "class": "GNBDU.NRCellDU",
+      "target_ldn": "ManagedElement=1,GNBDUFunction=1,NRCellDU=1",
+      "runtime_requirements": [
+        "Verify live release matches model",
+        "Use same node and session for discovery and operation",
+        "Require exactly one matching MO and exact returned LDN and model class",
+        "Stop on ambiguity or mismatch",
+        "Explicit user approval and target allowlist",
+        "Verify operational preconditions and transaction requirements",
+        "Capture original state/value; verify result and define recovery before execution"
+      ],
+      "reasoning": {
+        "operation": "update",
+        "class": "GNBDU.NRCellDU",
+        "attribute": "cellBarred",
+        "model_release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+        "status": "VALID",
+        "write_authorized": false,
+        "checks": [
+          "attribute exists",
+          "scalar type checked",
+          "supported explicit ranges checked"
+        ],
+        "operational_preconditions_verified": false,
+        "type": "enumRef:GNBDU.CellBarred",
+        "flags": [],
+        "source": {
+          "source": "detail",
+          "line": 20056
+        },
+        "constraints": {
+          "range": {
+            "raw": "0,1",
+            "flags": [],
+            "source": {
+              "source": "constraints",
+              "line": 1255
+            }
+          },
+          "default": {
+            "raw": "1 (NOT_BARRED)",
+            "flags": [],
+            "source": {
+              "source": "constraints",
+              "line": 5943
+            }
+          }
+        },
+        "operational_notes": [
+          "Dependencies: When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell.",
+          "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell.",
+          "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL."
+        ],
+        "enum_label": "NOT_BARRED",
+        "enum_source": {
+          "source": "detail",
+          "line": 70006
+        },
+        "normalized_value": 1,
+        "reason": "Supported static checks passed; not permission to execute; operational rules and runtime state pending"
+      },
+      "reason": "Conditional write proposal only",
+      "mutation_blocked": true
+    },
+    "steps": [],
+    "execution_authorized": false,
+    "live": false
+  },
+  "synthetic": {
+    "status": "PLANNED",
+    "reason": "Conditional offline plan; execution disabled",
+    "proposal": {
+      "operation": "update",
+      "status": "PROPOSED",
+      "commands": [
+        "lt ^NRCellDU$",
+        "lpr ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$",
+        "lget ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ ^cellBarred$",
+        "lset ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ cellBarred 1",
+        "lget ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ ^cellBarred$"
+      ],
+      "execution_authorized": false,
+      "model_release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+      "runtime_verified": false,
+      "class": "GNBDU.NRCellDU",
+      "target_ldn": "ManagedElement=1,GNBDUFunction=1,NRCellDU=1",
+      "runtime_requirements": [
+        "Verify live release matches model",
+        "Use same node and session for discovery and operation",
+        "Require exactly one matching MO and exact returned LDN and model class",
+        "Stop on ambiguity or mismatch",
+        "Explicit user approval and target allowlist",
+        "Verify operational preconditions and transaction requirements",
+        "Capture original state/value; verify result and define recovery before execution"
+      ],
+      "reasoning": {
+        "operation": "update",
+        "class": "GNBDU.NRCellDU",
+        "attribute": "cellBarred",
+        "model_release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+        "status": "VALID",
+        "write_authorized": false,
+        "checks": [
+          "attribute exists",
+          "scalar type checked",
+          "supported explicit ranges checked"
+        ],
+        "operational_preconditions_verified": false,
+        "type": "enumRef:GNBDU.CellBarred",
+        "flags": [],
+        "source": {
+          "source": "detail",
+          "line": 20056
+        },
+        "constraints": {
+          "range": {
+            "raw": "0,1",
+            "flags": [],
+            "source": {
+              "source": "constraints",
+              "line": 1255
+            }
+          },
+          "default": {
+            "raw": "1 (NOT_BARRED)",
+            "flags": [],
+            "source": {
+              "source": "constraints",
+              "line": 5943
+            }
+          }
+        },
+        "operational_notes": [
+          "Dependencies: When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell.",
+          "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell.",
+          "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL."
+        ],
+        "enum_label": "NOT_BARRED",
+        "enum_source": {
+          "source": "detail",
+          "line": 70006
+        },
+        "normalized_value": 1,
+        "reason": "Supported static checks passed; not permission to execute; operational rules and runtime state pending"
+      },
+      "reason": "Conditional write proposal only",
+      "mutation_blocked": true
+    },
+    "steps": [
+      {
+        "name": "verify_session_release_and_authorization"
+      },
+      {
+        "name": "load",
+        "command": "lt ^NRCellDU$"
+      },
+      {
+        "name": "identify_exact_target",
+        "command": "lpr ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$",
+        "require": "exactly one matching identity"
+      },
+      {
+        "name": "evaluate_reviewed_preconditions",
+        "require": "all known and satisfied"
+      },
+      {
+        "name": "capture_original_value",
+        "command": "lget ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ ^cellBarred$",
+        "save": "original_value",
+        "require": "value is recoverable and rollback validated"
+      },
+      {
+        "name": "capture_original_state",
+        "command": "lget ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ ^administrativeState$",
+        "save": "original_state",
+        "require": "LOCKED or UNLOCKED"
+      },
+      {
+        "name": "lock_if_needed",
+        "command": "lbl ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$",
+        "when": "original_state == UNLOCKED and change needed"
+      },
+      {
+        "name": "verify_locked",
+        "command": "lget ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ ^administrativeState$",
+        "when": "change needed",
+        "require": "LOCKED"
+      },
+      {
+        "name": "modify",
+        "command": "lset ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ cellBarred 1",
+        "when": "original_value differs from requested value"
+      },
+      {
+        "name": "verify_value",
+        "command": "lget ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ ^cellBarred$",
+        "require": "requested normalized value"
+      },
+      {
+        "name": "restore_original_state",
+        "command": "ldeb ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$",
+        "when": "original_state == UNLOCKED and this plan locked target"
+      },
+      {
+        "name": "verify_original_state",
+        "command": "lget ^ManagedElement=1,GNBDUFunction=1,NRCellDU=1$ ^administrativeState$",
+        "require": "original_state"
+      }
+    ],
+    "execution_authorized": false,
+    "live": false,
+    "template": "UPDATE_WITH_LOCK",
+    "rule_source": "Synthetic demonstration only; not an actual cellBarred requirement",
+    "state_mapping": {
+      "0": "LOCKED",
+      "1": "UNLOCKED",
+      "2": "SHUTTINGDOWN"
+    },
+    "recovery": {
+      "on_failure": "stop forward execution; reconcile actual state; restore original value and state only through validated recovery; verify or report unresolved",
+      "implemented": false
+    }
+  }
+}

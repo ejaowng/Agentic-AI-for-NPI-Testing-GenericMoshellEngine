@@ -1,0 +1,225 @@
+{
+  "counts": {
+    "parseable_attribute_ranges": 4150,
+    "attributes": 7487,
+    "scalar_candidate_attributes": 5875,
+    "complex_attributes": 1612
+  },
+  "unsupported_ranges": [],
+  "examples": [
+    {
+      "operation": "update",
+      "class": "GNBCUCP.NRCellRelation",
+      "attribute": "sCellCandidate",
+      "model_release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+      "status": "VALID",
+      "write_authorized": false,
+      "checks": [
+        "attribute exists",
+        "scalar type checked",
+        "supported explicit ranges checked"
+      ],
+      "operational_preconditions_verified": false,
+      "type": "enumRef:GNBCUCP.SCellCandidate",
+      "flags": [],
+      "source": {
+        "source": "detail",
+        "line": 7274
+      },
+      "constraints": {
+        "range": {
+          "raw": "0,1,2",
+          "flags": [],
+          "source": {
+            "source": "constraints",
+            "line": 459
+          }
+        },
+        "default": {
+          "raw": "0 (NOT_ALLOWED)",
+          "flags": [],
+          "source": {
+            "source": "constraints",
+            "line": 5401
+          }
+        }
+      },
+      "operational_notes": [],
+      "enum_label": "ALLOWED",
+      "enum_source": {
+        "source": "detail",
+        "line": 69520
+      },
+      "normalized_value": 1,
+      "reason": "Supported static checks passed; not permission to execute; operational rules and runtime state pending"
+    },
+    {
+      "operation": "update",
+      "class": "GNBCUCP.NRCellRelation",
+      "attribute": "sCellCandidate",
+      "model_release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+      "status": "REJECT",
+      "write_authorized": false,
+      "checks": [
+        "attribute exists"
+      ],
+      "operational_preconditions_verified": false,
+      "type": "enumRef:GNBCUCP.SCellCandidate",
+      "flags": [],
+      "source": {
+        "source": "detail",
+        "line": 7274
+      },
+      "constraints": {
+        "range": {
+          "raw": "0,1,2",
+          "flags": [],
+          "source": {
+            "source": "constraints",
+            "line": 459
+          }
+        },
+        "default": {
+          "raw": "0 (NOT_ALLOWED)",
+          "flags": [],
+          "source": {
+            "source": "constraints",
+            "line": 5401
+          }
+        }
+      },
+      "operational_notes": [],
+      "reason": "Invalid or ambiguous enumeration value"
+    },
+    {
+      "operation": "update",
+      "class": "GNBDU.NRCellDU",
+      "attribute": "operationalState",
+      "model_release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+      "status": "REJECT",
+      "write_authorized": false,
+      "checks": [
+        "attribute exists"
+      ],
+      "operational_preconditions_verified": false,
+      "type": "enumRef:GNBDU.OperState",
+      "flags": [
+        "readOnly"
+      ],
+      "source": {
+        "source": "detail",
+        "line": 20806
+      },
+      "constraints": {
+        "range": {
+          "raw": "0,1",
+          "flags": [
+            "readOnly"
+          ],
+          "source": {
+            "source": "constraints",
+            "line": 1289
+          }
+        }
+      },
+      "reason": "Read-only, restricted or key attribute"
+    },
+    {
+      "operation": "update",
+      "class": "GNBDU.NRCellDU",
+      "attribute": "cellBarred",
+      "model_release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+      "status": "VALID",
+      "write_authorized": false,
+      "checks": [
+        "attribute exists",
+        "scalar type checked",
+        "supported explicit ranges checked"
+      ],
+      "operational_preconditions_verified": false,
+      "type": "enumRef:GNBDU.CellBarred",
+      "flags": [],
+      "source": {
+        "source": "detail",
+        "line": 20056
+      },
+      "constraints": {
+        "range": {
+          "raw": "0,1",
+          "flags": [],
+          "source": {
+            "source": "constraints",
+            "line": 1255
+          }
+        },
+        "default": {
+          "raw": "1 (NOT_BARRED)",
+          "flags": [],
+          "source": {
+            "source": "constraints",
+            "line": 5943
+          }
+        }
+      },
+      "operational_notes": [
+        "Dependencies: When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell.",
+        "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell.",
+        "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL."
+      ],
+      "enum_label": "BARRED",
+      "enum_source": {
+        "source": "detail",
+        "line": 70006
+      },
+      "normalized_value": 0,
+      "reason": "Supported static checks passed; not permission to execute; operational rules and runtime state pending"
+    },
+    {
+      "operation": "update",
+      "class": "GNBCUCP.AdmissionControl",
+      "attribute": "connUeCapPerCmMax",
+      "model_release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+      "status": "REJECT",
+      "write_authorized": false,
+      "checks": [
+        "attribute exists",
+        "scalar type checked"
+      ],
+      "operational_preconditions_verified": false,
+      "type": "derivedRef:GNBCUCP.GNBCUCP_AdmissionControl_connUeCapPerCmMax",
+      "flags": [],
+      "source": {
+        "source": "detail",
+        "line": 424
+      },
+      "constraints": {
+        "range": {
+          "raw": "-1,10 to 100",
+          "flags": [],
+          "source": {
+            "source": "constraints",
+            "line": 32
+          }
+        },
+        "default": {
+          "raw": "90",
+          "flags": [],
+          "source": {
+            "source": "constraints",
+            "line": 5077
+          }
+        }
+      },
+      "derived_source": {
+        "source": "detail",
+        "line": 77134
+      },
+      "operational_notes": [
+        "Only applicable if license for CR Advanced Priority-Based Admission Control is present and feature is active.",
+        "Change takes effect: Next usage"
+      ],
+      "normalized_value": 5,
+      "reason": "Outside range: -1,10 to 100"
+    }
+  ]
+}

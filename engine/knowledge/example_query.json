@@ -1,0 +1,42 @@
+{
+  "class": "GNBCUCP.NRCellRelation",
+  "attribute": "sCellCandidate",
+  "description": "SCell candidate status.\nWhether cell referenced by nRCellRef can be SCell for carrier aggregation.\nApplicable to NR cell relations between cells on different frequencies.\nThis attribute can be overwritten if Automated Carrier Aggregation feature is active and acaMode is AUTO.\nDefault=NOT_ALLOWED\nRange: 0,1,2",
+  "source": {
+    "source": "detail",
+    "line": 7274
+  },
+  "type": "enumRef:GNBCUCP.SCellCandidate",
+  "flags": [],
+  "constraints": {
+    "range": {
+      "raw": "0,1,2",
+      "flags": [],
+      "source": {
+        "source": "constraints",
+        "line": 459
+      }
+    },
+    "default": {
+      "raw": "0 (NOT_ALLOWED)",
+      "flags": [],
+      "source": {
+        "source": "constraints",
+        "line": 5401
+      }
+    }
+  },
+  "referenced_definition": {
+    "description": "SCell candidate status.\n - NOT_ALLOWED: Not allowed as SCell candidate.\n - ALLOWED: Allowed as SCell candidate for both uplink and downlink CA.\n - ONLY_ALLOWED_FOR_DL: Allowed as SCell candidate for only downlink CA.",
+    "source": {
+      "source": "detail",
+      "line": 69520
+    },
+    "values_raw": "0:NOT_ALLOWED, 1:ALLOWED, 2:ONLY_ALLOWED_FOR_DL",
+    "values": {
+      "0": "NOT_ALLOWED",
+      "1": "ALLOWED",
+      "2": "ONLY_ALLOWED_FOR_DL"
+    }
+  }
+}

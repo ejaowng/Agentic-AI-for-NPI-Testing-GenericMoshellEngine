@@ -87,6 +87,12 @@ class ConfigTests(unittest.TestCase):
         c = self.make(faults={'mode': 'error', 'skip': 1}); f = self.pick(); p = c.plan_changes(self.req(f)); orig = self.mem(f)   # 1st write ok, transport then dies (incl. restore)
         a = c.apply_plan(p['plan_id']); self.assertEqual(a['status'], 'FAILED_UNRESOLVED', a); self.assertNotEqual(self.mem(f), orig)
         self.t.faults = {}; r = c.restore_plan(p['plan_id']); self.assertEqual(r['status'], 'SUCCESS', r); self.assertEqual(self.mem(f), orig)   # restore works once the fault clears
+    def test_hung_write_recovers_on_fresh_session(self):
+        c = self.make(faults={'mode': 'hang', 'times': 1}); f = self.pick(); orig = self.mem(f); p = c.plan_changes(self.req(f)); n0 = self.t.opens
+        a = c.apply_plan(p['plan_id']); self.assertEqual(a['status'], 'FAILED_RECOVERED', a); self.assertEqual(self.mem(f), orig)
+        self.assertGreater(self.t.opens, n0 + 1)                                          # recovery used a fresh session
+        self.assertTrue(all(r['restored'] and 'readback' in r for r in a['recovery']))     # decided from actual readback; no blind write
+        ev = [__import__('json').loads(l) for l in open(a['evidence'])]; self.assertTrue(any(e['event'] == 'write_intent' for e in ev))
     def test_drift_blocks_apply(self):
         c = self.make(); f = self.pick(1, ints=True); p = c.plan_changes(self.req(f)); x = f[0]
         import moshell_parser as P; self.t.mos[x['ldn']]['attributes'][x['attribute']] = P.parse_value(str(x['value'] + 7))        # someone else changes it after planning

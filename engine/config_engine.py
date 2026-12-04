@@ -36,10 +36,17 @@ class ConfigEngine:
     def _out(self): return {'commands': [], 'live': bool(getattr(self.e.t, 'live', False))}
 
     def _evidence(self, plan_id, op):
+        """JSONL evidence: every read (command + raw output) and every write event (intent before send, prompt, answer,
+        output, partial output on timeout). Write events carry the write command in 'command'."""
         f = self.evid / plan_id; f.mkdir(parents=True, exist_ok=True); path = f / ('%s_%d.jsonl' % (op, time.time()))
-        def rec(command, text):
-            with open(path, 'a') as h: h.write(json.dumps({'ts': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'command': command, 'output': text}) + '\n')
-        self.e.on_raw = rec; return path
+        def put(d):
+            with open(path, 'a') as h: h.write(json.dumps(dict(ts=time.strftime('%Y-%m-%dT%H:%M:%S%z'), **d)) + '\n'); h.flush()
+        self.e.on_raw = lambda command, text: put({'event': 'read', 'command': command, 'output': text})
+        cur = {}
+        def rec(event, text):
+            if event == 'write_intent': cur['cmd'] = text
+            put({'event': event, 'command': cur.get('cmd', ''), 'output': text if event != 'write_intent' else ''})
+        self._rec = rec; return path
 
     def _save(self, plan): (self.plans / (plan['plan_id'] + '.json')).write_text(json.dumps(plan, indent=1))
 
@@ -136,20 +143,38 @@ class ConfigEngine:
             self.e._run(out, d['commands'][0])
 
     def _set_and_verify(self, out, root, it, cmd, expect_value):
-        e = self.e; text = e.t.write(cmd); out['commands'].append(cmd)
-        if e.on_raw: e.on_raw(cmd, text)
+        e = self.e; out['commands'].append(cmd)
+        rec = getattr(self, '_rec', None)
+        if rec: rec('write_intent', cmd)                                 # evidence BEFORE sending
+        try: text = e.t.write(cmd, record=rec) if 'record' in e.t.write.__code__.co_varnames else e.t.write(cmd)
+        except Exception: raise
         if P.has_error(text): raise RuntimeError('Moshell reported an error for write')
         got = e.read_one(out, it['class'], it['ldn'], root, it['attribute'], check_unique=False)
         if not _same(got['value'], expect_value): raise RuntimeError('Readback mismatch for %s %s: %r != %r' % (it['ldn'], it['attribute'], got['value'], expect_value))
         return got
 
-    def _recover(self, out, root, touched):
-        """Reconcile every touched item to its original value (reverse order); verify each."""
+    def _fresh_session(self, out, plan):
+        """Close the possibly-uncertain session and open a fresh one; verify identity, release and a clean prompt."""
+        try: self.e.t.close()
+        except Exception: pass
+        root = self._open_for(plan, out)                                 # re-checks release, root and write authorization
+        self._load_classes(out, [x for x in plan['items'] if x['action'] == 'CHANGE'])   # a completed lt proves a clean prompt
+        return root
+
+    def _recover(self, out, root, touched, plan=None):
+        """Reconcile touched items to their original values in reverse order, on a fresh verified session.
+        Actual values are read back first; a write is sent only if the value is not already original."""
         res = []
+        try:
+            if plan is not None: root = self._fresh_session(out, plan)
+        except Exception as ex:
+            return [{'ldn': it['ldn'], 'attribute': it['attribute'], 'restored': False, 'error': 'No clean session for recovery: %s: %s' % (type(ex).__name__, ex)} for it in reversed(touched)]
         for it in reversed(touched):
             try:
-                cur = self.e.read_one(out, it['class'], it['ldn'], root, it['attribute'], check_unique=False)
-                if _same(cur['value'], it['original']['value']): res.append({'ldn': it['ldn'], 'attribute': it['attribute'], 'restored': True, 'note': 'already original'}); continue
+                cur = self.e.read_one(out, it['class'], it['ldn'], root, it['attribute'], check_unique=True)
+                if _same(cur['value'], it['original']['value']): res.append({'ldn': it['ldn'], 'attribute': it['attribute'], 'restored': True, 'note': 'readback shows original value; no write needed', 'readback': cur['raw']}); continue
+                if not _same(cur['value'], it['requested']['value']):
+                    res.append({'ldn': it['ldn'], 'attribute': it['attribute'], 'restored': False, 'error': 'Unexpected value %r (neither original nor requested); not touched' % cur['raw']}); continue
                 self._set_and_verify(out, root, it, it['restore_command'], it['original']['value'])
                 res.append({'ldn': it['ldn'], 'attribute': it['attribute'], 'restored': True})
             except Exception as ex: res.append({'ldn': it['ldn'], 'attribute': it['attribute'], 'restored': False, 'error': '%s: %s' % (type(ex).__name__, ex)})
@@ -179,7 +204,7 @@ class ConfigEngine:
                     if not _same(got['value'], it['requested']['value']): raise RuntimeError('Final verification failed for %s %s' % (it['ldn'], it['attribute']))
             except Exception as ex:
                 failure = '%s: %s' % (type(ex).__name__, ex)
-                rec = self._recover(out, root, touched); ok = all(r['restored'] for r in rec)
+                rec = self._recover(out, root, touched, plan); ok = all(r['restored'] for r in rec)
                 status = 'FAILED_RECOVERED' if ok else 'FAILED_UNRESOLVED'
                 plan['state'] = {'status': status, 'failure': failure, 'recovery': rec}; self._save(plan)
                 out.update(status=status, reason=failure, recovery=rec, action='STOP: ' + ('original values restored and verified' if ok else 'manual reconciliation required'))
@@ -210,7 +235,7 @@ class ConfigEngine:
                 if not _same(cur['value'], it['requested']['value']) and st == 'APPLIED':
                     out.update(status='FAILED_UNRESOLVED', reason='Unexpected current value for %s %s (%r); not restoring, manual review required' % (it['ldn'], it['attribute'], cur['value'])); return out
                 todo.append(it)
-            rec = self._recover(out, root, list(reversed(todo)))
+            rec = self._recover(out, root, list(reversed(todo)))   # restore: same session (read-verified just above)
             ok = all(r['restored'] for r in rec)
             plan['state'] = {'status': 'RESTORED' if ok else 'FAILED_UNRESOLVED', 'restored': int(time.time()), 'recovery': rec}; self._save(plan)
             out.update(status='SUCCESS' if ok else 'FAILED_UNRESOLVED', reason='Original values restored and verified by readback' if ok else 'Restoration incomplete; manual reconciliation required', recovery=rec)

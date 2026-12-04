@@ -15,7 +15,7 @@ class ReplayTransport:
         root = next(l for l in self.mos if ',' not in l and l.startswith('ManagedElement='))
         self.root = root; self.log = []; self.loaded = set()   # like Moshell: lpr/lget only see MOs of classes loaded with lt
 
-    def open(self): return {'release': self.release, 'root': self.root}
+    def open(self): self.tainted = False; self.opens = getattr(self, 'opens', 0) + 1; return {'release': self.release, 'root': self.root}
     def close(self): pass
     def can_write(self, root): return self.writable
 
@@ -28,12 +28,14 @@ class ReplayTransport:
         if mo is None or attr not in mo['attributes']: return 'ERROR: MO or attribute not found\n'
         f = self.faults; mode = f.get('mode') if f and self.nwrites >= f.get('skip', 0) and (f.get('times') is None or self.nwrites < f['times']) else None; self.nwrites += 1
         if mode == 'error': raise RuntimeError('simulated transport failure')
+        if mode == 'hang': self.tainted = True; raise TimeoutError('simulated: no prompt')       # value unknown to caller; node unchanged
         if mode == 'ignore': return 'Set 1 MOs\n'
         if mode == 'corrupt': tok = str(int(tok) + 1) if re.fullmatch(r'-?\d+', tok) else ('false' if tok == 'true' else 'true')
         mo['attributes'][attr] = P.parse_value(tok)
         return 'Set 1 MOs\n'
 
-    def run(self, command):
+    def run(self, command, timeout=None):
+        if getattr(self, 'tainted', False): raise RuntimeError('session tainted')
         self.log.append(command); parts = command.split()
         if parts[0] == 'lt': self.loaded.add(parts[1].strip('^$')); return 'Loaded MOs\n'
         if parts[0] == 'pr':                                   # pr ^Class=

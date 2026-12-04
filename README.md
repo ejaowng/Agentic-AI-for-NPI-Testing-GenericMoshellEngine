@@ -13,5 +13,6 @@ Metadata-driven engine: Kiro agent -> MCP server -> Execution Engine -> Moshell 
 ## Offline check
     cd engine && python3 -B -m unittest
 
-Status: S1 complete (offline). Live transport, Kiro agent integration and writes are NOT implemented/enabled.
-Model scope: MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN only.
+Status: PoC closed after S7. Live read and controlled write/verify/restore validated on a real CRGNB.
+Operation procedure, architecture and limitations: docs/S7_Final_Closure.md
+Start: kiro-cli chat --agent telecom-engine  (from this directory; writes disabled by default)

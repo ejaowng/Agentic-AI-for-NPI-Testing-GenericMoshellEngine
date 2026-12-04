@@ -26,6 +26,11 @@ class GeneratorTests(unittest.TestCase):
     def test_state(self): self.assertEqual(self.g.generate('state','NRCellDU',self.cell)['commands'][-1],f'lst ^{self.cell}$')
     def test_raw_operation(self): self.assertEqual(self.g.generate('shell','NRCellDU')['commands'],[])
     def test_attr_injection(self): self.assertEqual(self.gen(attribute='sCellCandidate|all')['commands'],[])
-    def test_string_deferred(self):
-        r=self.gen(mo='NRCellDU',ldn=self.cell,attribute='userLabel',value='abc');self.assertEqual(r['commands'],[])
+    def test_string_safe_token(self):
+        r=self.gen(mo='NRCellDU',ldn=self.cell,attribute='userLabel',value='abc-1.2_x');self.assertEqual(r['status'],'PROPOSED',r.get('reason'))
+        self.assertEqual(r['commands'][3],'lset ^'+self.cell+'$ userLabel abc-1.2_x')
+        import moshell_parser as P; self.assertTrue(P.WRITE_RE.fullmatch(r['commands'][3]))
+    def test_string_unsafe_never_serialized(self):
+        for v in ('a b','a;get .','a,b','"q"',"q'",'a=b','x$','^x','a\nb','é','a'*129):
+            r=self.gen(mo='NRCellDU',ldn=self.cell,attribute='userLabel',value=v);self.assertEqual(r['commands'],[],v);self.assertNotEqual(r['status'],'PROPOSED',v)
 if __name__=='__main__': unittest.main()

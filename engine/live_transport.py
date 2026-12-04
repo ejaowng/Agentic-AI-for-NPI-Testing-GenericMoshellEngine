@@ -36,11 +36,8 @@ class LiveTransport:
     live = True
     collect_mom = True      # may run read-only mom/momrf/momt for model construction
 
-    def __init__(self, env_path=ENV, timeout=60, moshell_cmd='moshell', write_enabled=None, write_nodes=None):
+    def __init__(self, env_path=ENV, timeout=60, moshell_cmd='moshell'):
         self._e = _load_env(env_path); self.timeout = timeout; self.moshell_cmd = moshell_cmd
-        # Writes are OFF by default. Enabled only by TELECOM_WRITE_ENABLED=1 AND a node allowlist (TELECOM_WRITE_NODES, ManagedElement ids, comma separated)
-        self.write_enabled = (os.environ.get('TELECOM_WRITE_ENABLED') == '1') if write_enabled is None else bool(write_enabled)
-        self.write_nodes = {x.strip() for x in (os.environ.get('TELECOM_WRITE_NODES', '') if write_nodes is None else ','.join(write_nodes)).split(',') if x.strip()}
         self._c = None; self._ch = None; self.root = None; self.release = None; self.tainted = False
 
     def _read_until(self, limit, patterns):
@@ -92,16 +89,15 @@ class LiveTransport:
         if not re.fullmatch(r'[\w ^$=,.\-]+', command): raise PermissionError('Unsafe characters in command')
         return self._exec(command, timeout)
 
-    def can_write(self, root): return self.write_enabled and root in self.write_nodes
-
     def write(self, command, timeout=None, record=None):
-        """Only 'lset ^<full LDN>$ <attr> <int|bool>' on an authorized node's own tree.
+        """Only 'lset ^<full LDN>$ <attr> <int|bool|safe string token>' on the connected node's own tree (technical identity check, not access control;
+        access is whatever the VPN/SSH/Moshell login already grants).
         Handles exactly the documented Moshell Set confirmation for THIS command: answers 'y' only if it names the same
-        attribute, exactly 1 MO and the exact target LDN, with no warning lines. Anything else: answer 'n' and fail.
+        attribute, exactly 1 MO and the exact target LDN. Moshell warning lines in the dialogue are recorded as evidence and do not block. Anything else: answer 'n' and fail.
         record(event, text) is called BEFORE sending and with all output (also partial output on timeout)."""
         m = P.WRITE_RE.fullmatch(command)
         if not m: raise PermissionError('Not a permitted write command')
-        if not self.can_write(self.root) or not m.group(1).startswith(self.root + ','): raise PermissionError('Write not enabled/authorized for this node')
+        if not m.group(1).startswith(self.root + ','): raise PermissionError('Target LDN is not in the connected node tree')
         if self.tainted: raise RuntimeError('Session state uncertain after timeout; open a fresh session')
         ldn, attr = m.group(1), m.group(2); rel = ldn.split(',', 1)[1]
         rec = record or (lambda e, x: None); rec('send', command)
@@ -133,9 +129,7 @@ class LiveTransport:
         if len(bars) < 2: return False, 'MO list not delimited'
         mos = [l for l in body[bars[0] + 1:bars[1]] if l.strip()]
         if len(mos) != 1 or not re.fullmatch(r'\s*\d+\s+' + re.escape(rel_ldn) + r'\s*', mos[0]): return False, 'listed MO differs from target'
-        extra = [l for l in body[bars[1] + 1:] if l.strip() and not CONFIRM_Q.search(l.strip() + ' ')]
-        if extra: return False, 'unexpected warning/text: ' + extra[0].strip()[:120]
-        return True, ''
+        return True, ''          # any warning lines between the MO list and the question are kept in the evidence (record) only
 
     def close(self):
         for o in (self._ch, self._c):

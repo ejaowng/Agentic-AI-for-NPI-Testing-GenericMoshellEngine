@@ -1,0 +1,1 @@
+On PLGNR02, find NRCellDU with cellLocalId 26. Record its original configuration, lock the cell if necessary, set cellBarred to BARRED, unlock the cell, and verify the configuration. Restore the original configuration when I request restoration.

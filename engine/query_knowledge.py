@@ -4,6 +4,9 @@ from pathlib import Path
 class Knowledge:
     def __init__(self,path=None):
         self.model=json.loads(Path(path or Path(__file__).parent/'knowledge/model.json').read_text())
+    def leaf_names(self):
+        if not hasattr(self,'_leafs'): self._leafs=frozenset(n.rsplit('.',1)[-1] for n in self.model['classes'])
+        return self._leafs
     def search(self,term):
         return sorted(n for n in self.model['classes'] if term.casefold() in n.casefold())
     def resolve(self,name):

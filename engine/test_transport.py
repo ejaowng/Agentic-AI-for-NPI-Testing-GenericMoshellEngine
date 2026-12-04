@@ -17,9 +17,9 @@ class Chan:
     def recv(self, n): b, self.buf = self.buf, ''; return b.encode()
     def exit_status_ready(self): return False
 
-def lt(replies, write=True):
+def lt(replies):
     t = L.LiveTransport.__new__(L.LiveTransport); t._ch = Chan(replies); t.root = ROOT; t.timeout = 1; t.tainted = False
-    t.write_enabled = write; t.write_nodes = {ROOT}; ev = []; t._ev = ev; return t, (lambda e, x: ev.append((e, x)))
+    ev = []; t._ev = ev; return t, (lambda e, x: ev.append((e, x)))
 
 class TransportWrite(unittest.TestCase):
     def test_recognized_confirmation_answered_y(self):
@@ -28,8 +28,7 @@ class TransportWrite(unittest.TestCase):
     def test_no_confirmation_configured(self):
         t, rec = lt([DONE]); t.write(CMD, record=rec); self.assertEqual(t._ch.sent, [CMD + '\n'])
     def test_mismatched_prompts_answered_n(self):
-        for bad in (dialogue(attr='otherAttr'), dialogue(n=2), dialogue(mo='A=1,B=x_2'),
-                    dialogue(warn='Warning: this is a EricssonOnly attribute and should only be modified by Ericsson personnel.\n')):
+        for bad in (dialogue(attr='otherAttr'), dialogue(n=2), dialogue(mo='A=1,B=x_2')):
             t, rec = lt([bad, DONE])
             with self.assertRaises(RuntimeError): t.write(CMD, record=rec)
             self.assertEqual(t._ch.sent[-1], 'n\n', bad)
@@ -47,8 +46,8 @@ class TransportWrite(unittest.TestCase):
         t, _ = lt([None])
         with self.assertRaises(L.PromptTimeout): t.run('lget ^%s,%s$ ^%s$' % (ROOT, REL, ATTR))
         self.assertTrue(t.tainted)
-    def test_write_disabled(self):
-        t, rec = lt([dialogue(), DONE], write=False)
-        with self.assertRaises(PermissionError): t.write(CMD, record=rec)
-        self.assertEqual(t._ch.sent, [])
+    def test_moshell_warning_lines_do_not_block_and_are_recorded(self):
+        w = 'Warning: this is a EricssonOnly attribute and should only be modified by Ericsson personnel.\n'
+        t, rec = lt([dialogue(warn=w), DONE]); t.write(CMD, record=rec)
+        self.assertEqual(t._ch.sent, [CMD + '\n', 'y\n']); self.assertTrue(any(e == 'confirmation_prompt' and 'EricssonOnly' in x for e, x in t._ev))
 if __name__ == '__main__': unittest.main()

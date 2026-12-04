@@ -1,6 +1,8 @@
 """Offline scalar MOM reasoning. Never authorizes or executes a write."""
 import argparse,json,re
 from query_knowledge import Knowledge
+from findings import extract_findings
+import predicates
 
 class Unsupported(ValueError): pass
 
@@ -21,6 +23,19 @@ def in_range(value,raw):
 
 class Reasoner:
     def __init__(self,knowledge=None): self.k=knowledge or Knowledge()
+    def class_constraints(self,cls):
+        """[(owner_attribute, finding)] for every parsed same-class 'constraint' predicate of cls (for reverse checks). Cached."""
+        cache=self.__dict__.setdefault('_cc',{})
+        if cls not in cache:
+            attrs=self.k.model['classes'][cls]['attributes']; leaf=cls.rsplit('.',1)[-1]; out=[]
+            for n,a in attrs.items():
+                if set(a.get('flags',[]))&{'readOnly','restricted','key'}: continue
+                for f in extract_findings(a.get('description',''),dict(origin='attribute',file=a['source']['source'],line=a['source']['line']),attrs,self.k.leaf_names(),n):
+                    if f['category']=='prerequisite':
+                        p=predicates.parse(f['text'],n,leaf,attrs)
+                        if p and p['form']=='constraint': f['predicate']=p; out.append((n,f))
+            cache[cls]=out
+        return cache[cls]
     def evaluate(self,operation,mo,attribute,value=None,release=None):
         r={'operation':operation,'class':mo,'attribute':attribute,'model_release':self.k.model['release'],'status':'UNKNOWN','write_authorized':False,'checks':[],'operational_preconditions_verified':False}
         def finish(status,reason): r.update(status=status,reason=reason); return r
@@ -34,6 +49,7 @@ class Reasoner:
         r.update(type=a['type'],flags=a.get('flags',[]),source=a['source'],constraints=a.get('constraints',{}))
         r['checks'].append('attribute exists')
         if operation=='read': return finish('VALID','Schema lookup only; runtime existence not checked')
+        ctx=(self.k.model['classes'][name]['attributes'],self.k.leaf_names(),attribute); r['findings']=extract_findings(a.get('description',''),dict(origin='attribute',file=a['source']['source'],line=a['source']['line']),*ctx)   # planning knowledge, never a block
         if set(r['flags']) & {'readOnly','restricted','key'}: return finish('REJECT','Read-only, restricted or key attribute')
         if 'preliminary' in r['flags']: return finish('UNKNOWN','Preliminary attribute requires review')
         if value is None: return finish('UNKNOWN','Null or omitted value not supported')
@@ -42,7 +58,10 @@ class Reasoner:
             derived=self.k.model['derived_types'].get(t.split(':',1)[1]);
             if not derived: return finish('UNKNOWN','Missing derived definition')
             t=derived['type']; r['derived_source']=derived['source']
-        desc=a.get('description',''); r['operational_notes']=[s for s in desc.splitlines() if re.search(r'dependenc|precondition|change takes effect|\block|restart|must |only ',s,re.I)]
+            r['findings']+=extract_findings(derived.get('description',''),dict(origin='derived_type',file=derived['source']['source'],line=derived['source']['line']),*ctx)
+        leaf=name.rsplit('.',1)[-1]; attrs=self.k.model['classes'][name]['attributes']
+        for f in r['findings']:                       # machine-evaluable form of prerequisite sentences (None = unresolved text)
+            if f['category'] in ('prerequisite','applicability'): f['predicate']=predicates.parse(f['text'],attribute,leaf,attrs)
         try:
             if t.startswith('enumRef:'):
                 e=self.k.model['enums'].get(t.split(':',1)[1]);

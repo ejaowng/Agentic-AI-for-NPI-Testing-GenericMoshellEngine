@@ -3,6 +3,9 @@ import argparse,json,re
 from reasoning import Reasoner
 
 IDENT=r'[A-Za-z][A-Za-z0-9_]*'
+# Conservative string serialization: one bare token, documented positional form 'lset <mo> <attr> <value>' (user guide 3.4).
+# Characters with shell/Moshell meaning (space , ; = $ ^ quotes) and empty values are never serialized.
+STRING_TOKEN=re.compile(r'[A-Za-z0-9_.:/@+-]{1,128}',re.ASCII)
 LDN=re.compile(rf'{IDENT}=[A-Za-z0-9_-]+(?:,{IDENT}=[A-Za-z0-9_-]+)*',re.ASCII)
 class Generator:
     def __init__(self,reasoner=None): self.r=reasoner or Reasoner()
@@ -39,7 +42,9 @@ class Generator:
             normalized=result['normalized_value']
             if type(normalized) is bool: token=str(normalized).lower()
             elif type(normalized) is int: token=str(normalized)
-            else: return stop('String write serialization deferred; no arbitrary text passed to Moshell','UNKNOWN')
+            elif type(normalized) is str and STRING_TOKEN.fullmatch(normalized): token=normalized
+            elif type(normalized) is str: return stop('String not serializable as a single safe Moshell token (allowed: [A-Za-z0-9_.:/@+-], 1..128 chars; no quoting/escaping is generated)','UNKNOWN')
+            else: return stop('Value type not serializable','UNKNOWN')
             out.update(status='PROPOSED',commands=pre+[read,f'lset {target} {attribute} {token}',read],reason='Conditional write proposal only')
         else:
             if attribute is not None or value is not None: return stop('State/lifecycle accepts target only')

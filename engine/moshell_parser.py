@@ -74,5 +74,5 @@ def parse_get_table(text):
     return rows
 
 
-# The single write form the engine can emit (from M3 'update' proposals): lset ^<full LDN>$ <attribute> <int|bool>
-WRITE_RE = re.compile(r'lset \^([A-Za-z][\w=,.\-]*)\$ ([A-Za-z]\w*) (-?\d+|true|false)')
+# The single write form the engine can emit (from M3 'update' proposals): lset ^<full LDN>$ <attribute> <int|bool|safe string token>
+WRITE_RE = re.compile(r'lset \^([A-Za-z][\w=,.\-]*)\$ ([A-Za-z]\w*) (-?\d+|true|false|[A-Za-z0-9_.:/@+-]{1,128})', re.ASCII)

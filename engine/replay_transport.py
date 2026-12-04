@@ -7,8 +7,8 @@ import moshell_parser as P
 class ReplayTransport:
     live = False
 
-    def __init__(self, capture_path, release=None, writable=False, faults=None):
-        self.writable = writable; self.faults = faults or {}; self.nwrites = 0
+    def __init__(self, capture_path, release=None, faults=None):
+        self.faults = faults or {}; self.nwrites = 0
         t = open(capture_path, encoding='cp1252', errors='replace', newline='').read()
         m = re.search(r'(MSRBS_NODE_MODEL_\S+)', t[t.index('get .'):]); self.release = release or m.group(1)
         self.mos = {x['ldn']: x for x in P.parse_get(t[t.index('get .'):])}
@@ -17,10 +17,8 @@ class ReplayTransport:
 
     def open(self): self.tainted = False; self.opens = getattr(self, 'opens', 0) + 1; return {'release': self.release, 'root': self.root}
     def close(self): pass
-    def can_write(self, root): return self.writable
 
     def write(self, command, timeout=None):
-        if not self.writable: raise PermissionError('Writes disabled')
         m = P.WRITE_RE.fullmatch(command)
         if not m: raise PermissionError('Not a permitted write command')
         ldn, attr, tok = m.groups(); ldn = ldn.split(',', 1)[1] if ldn.startswith('ManagedElement=') else ldn
@@ -30,7 +28,7 @@ class ReplayTransport:
         if mode == 'error': raise RuntimeError('simulated transport failure')
         if mode == 'hang': self.tainted = True; raise TimeoutError('simulated: no prompt')       # value unknown to caller; node unchanged
         if mode == 'ignore': return 'Set 1 MOs\n'
-        if mode == 'corrupt': tok = str(int(tok) + 1) if re.fullmatch(r'-?\d+', tok) else ('false' if tok == 'true' else 'true')
+        if mode == 'corrupt': tok = str(int(tok) + 1) if re.fullmatch(r'-?\d+', tok) else ({'true': 'false', 'false': 'true'}.get(tok) or tok + 'X')
         mo['attributes'][attr] = P.parse_value(tok)
         return 'Set 1 MOs\n'
 

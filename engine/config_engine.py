@@ -128,6 +128,13 @@ class ConfigEngine:
         if not (hasattr(e.t, 'can_write') and e.t.can_write(info['root'])): raise PermissionError('Write not enabled/authorized for this node (default: disabled)')
         return info['root']
 
+    def _load_classes(self, out, items):
+        """Moshell only knows loaded MOs: issue the M3 class-load command (lt) for every class in the plan before any lpr/lget."""
+        for cls in sorted({it['class'] for it in items}):
+            d = self.e.g.generate('discover', cls)
+            if d['status'] != 'PROPOSED': raise PermissionError('Cannot load class %s: %s' % (cls, d.get('reason')))
+            self.e._run(out, d['commands'][0])
+
     def _set_and_verify(self, out, root, it, cmd, expect_value):
         e = self.e; text = e.t.write(cmd); out['commands'].append(cmd)
         if e.on_raw: e.on_raw(cmd, text)
@@ -156,7 +163,7 @@ class ConfigEngine:
         if time.time() > plan['expires']: out['reason'] = 'Plan expired; create a new plan'; return out
         out['evidence'] = str(self._evidence(plan_id, 'apply')); touched = []; items = [x for x in plan['items'] if x['action'] == 'CHANGE']
         try:
-            root = self._open_for(plan, out)
+            root = self._open_for(plan, out); self._load_classes(out, items)
             for it in items:                                                  # drift check on ALL items before the first write
                 cur = e.read_one(out, it['class'], it['ldn'], root, it['attribute'], check_unique=True)
                 if not _same(cur['value'], it['original']['value']): out['reason'] = 'Value drifted since plan for %s %s; nothing written' % (it['ldn'], it['attribute']); return out
@@ -196,7 +203,7 @@ class ConfigEngine:
         if st not in ('APPLIED', 'FAILED_UNRESOLVED'): out['reason'] = 'Nothing to restore (plan state: %s)' % st; return out
         out['evidence'] = str(self._evidence(plan_id, 'restore')); items = [x for x in plan['items'] if x['action'] == 'CHANGE']
         try:
-            root = self._open_for(plan, out); todo = []
+            root = self._open_for(plan, out); self._load_classes(out, items); todo = []
             for it in reversed(items):
                 cur = e.read_one(out, it['class'], it['ldn'], root, it['attribute'], check_unique=True)
                 if _same(cur['value'], it['original']['value']): continue                 # already original

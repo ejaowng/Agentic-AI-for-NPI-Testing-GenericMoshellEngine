@@ -13,7 +13,7 @@ class ReplayTransport:
         m = re.search(r'(MSRBS_NODE_MODEL_\S+)', t[t.index('get .'):]); self.release = release or m.group(1)
         self.mos = {x['ldn']: x for x in P.parse_get(t[t.index('get .'):])}
         root = next(l for l in self.mos if ',' not in l and l.startswith('ManagedElement='))
-        self.root = root; self.log = []
+        self.root = root; self.log = []; self.loaded = set()   # like Moshell: lpr/lget only see MOs of classes loaded with lt
 
     def open(self): return {'release': self.release, 'root': self.root}
     def close(self): pass
@@ -35,7 +35,7 @@ class ReplayTransport:
 
     def run(self, command):
         self.log.append(command); parts = command.split()
-        if parts[0] == 'lt': return '\n'.join(['Loaded MOs'])
+        if parts[0] == 'lt': self.loaded.add(parts[1].strip('^$')); return 'Loaded MOs\n'
         if parts[0] == 'pr':                                   # pr ^Class=
             pat = re.compile(parts[1].replace('^', '', 1), re.I)
             return '\n'.join('%d %s' % (i, l) for i, l in enumerate(self.mos) if re.search(r'(^|,)' + pat.pattern, l, re.I)) + '\n'
@@ -43,6 +43,7 @@ class ReplayTransport:
             ldn = parts[1].strip('^$')
             ldn = ldn.split(',', 1)[1] if ldn.startswith('ManagedElement=') else ldn      # live Moshell anchors on the full LDN
             mo = self.mos.get(ldn)
+            if mo is not None and ldn.split(',')[-1].split('=')[0] not in self.loaded: mo = None
             bar = '=' * 100
             if parts[0] == 'lpr': return '%s\nProxy  MO\n%s\n' % (bar, bar) + ('%5d  %s\n' % (mo['proxy'], ldn) if mo else '')
             if mo is None: return '%s\nMO  Attribute  Value\n%s\n%s\nTotal: 0 MOs\n' % (bar, bar, bar)

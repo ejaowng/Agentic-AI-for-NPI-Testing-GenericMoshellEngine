@@ -12,4 +12,13 @@ if os.environ.get('TELECOM_MODE') == 'live':
 else:
     from replay_transport import ReplayTransport
     eng = Engine(ReplayTransport(os.environ.get('TELECOM_REPLAY_CAPTURE') or os.path.join(here, '..', 'input', 'DL15.txt')), replay_release_override=True)
-main(EngineServer(eng))
+srv = EngineServer(eng)
+if os.environ.get('TELECOM_MCP_LOG'):      # opt-in: raw MCP request/response evidence (JSONL)
+    import json, time
+    _h = srv.handle
+    def handle(m, _h=_h, path=os.environ['TELECOM_MCP_LOG']):
+        r = _h(m)
+        with open(path, 'a') as f: f.write(json.dumps({'ts': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'request': m, 'response': r}) + '\n')
+        return r
+    srv.handle = handle
+main(srv)

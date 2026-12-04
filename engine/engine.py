@@ -134,6 +134,9 @@ class Engine:
                 if name_filter: ldns = [l for l in ldns if name_filter.casefold() in l.casefold()]
                 out['total_instances'] = len(ldns); targets = ldns[:MAX_INSTANCES]; out['truncated'] = len(ldns) > MAX_INSTANCES
             else:
+                d = self.g.generate('discover', mo)                      # load this class's MOs first (Moshell only knows loaded MOs)
+                if d['status'] != 'PROPOSED': return self._blocked(out, d.get('reason', 'rejected'))
+                self._run(out, d['commands'][0])
                 targets = [ldn.split(',', 1)[1] if ldn.startswith('ManagedElement=') and ldn.split(',')[0] == root else ldn]
                 if ldn.startswith('ManagedElement=') and ldn.split(',')[0] != root: return self._blocked(out, 'ManagedElement identity mismatch')
             if not targets: return self._blocked(out, 'No matching instance found')

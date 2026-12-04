@@ -38,7 +38,7 @@ class EngineReplay(unittest.TestCase):
     def test_root_class_known_limit(self): self.assertEqual(self.eng().read_attributes('ManagedElement', ['managedElementType'])['status'], 'BLOCKED')  # M3 cannot address root MO (documented)
     def test_mcp_end_to_end(self):
         s = EngineServer(self.eng()); s.handle(dict(jsonrpc='2.0', id=1, method='initialize', params={'protocolVersion': '2025-03-26'})); s.handle(dict(jsonrpc='2.0', method='notifications/initialized'))
-        names = [t['name'] for t in s.handle(dict(jsonrpc='2.0', id=2, method='tools/list'))['result']['tools']]; self.assertIn('read_attributes', names); self.assertEqual(len(names), 10)
+        names = [t['name'] for t in s.handle(dict(jsonrpc='2.0', id=2, method='tools/list'))['result']['tools']]; self.assertIn('read_attributes', names); self.assertEqual(len(names), 13)
         r = s.handle(dict(jsonrpc='2.0', id=3, method='tools/call', params={'name': 'read_attributes', 'arguments': {'mo': 'NRCellDU', 'attributes': ['cellBarred'], 'name_filter': '0001_10'}}))['result']
         self.assertFalse(r['isError']); self.assertEqual(json.loads(r['content'][0]['text'])['results'][0]['attributes']['cellBarred']['label'], 'NOT_BARRED')
 if __name__ == '__main__': unittest.main()

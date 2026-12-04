@@ -50,7 +50,7 @@ class Server:
         elif method=='tools/list': result={'tools':TOOLS}
         elif method=='tools/call':
             try:
-                data=self.call(p.get('name'),p.get('arguments',{})); bad=data.get('status') in ('BLOCKED','ERROR','REJECT','UNKNOWN')
+                data=self.call(p.get('name'),p.get('arguments',{})); bad=data.get('status') in ('BLOCKED','ERROR','REJECT','UNKNOWN','FAILED_RECOVERED','FAILED_UNRESOLVED')
                 result={'content':[{'type':'text','text':json.dumps(data,ensure_ascii=False)}],'isError':bad}
             except (ValueError,KeyError,TypeError): result={'content':[{'type':'text','text':'Invalid request or unknown model definition'}],'isError':True}
             except Exception: result={'content':[{'type':'text','text':'Internal tool failure'}],'isError':True}

@@ -4,6 +4,7 @@ Runs one interactive `moshell <node>` per session, sends engine-generated comman
 Read-only enforced here too (defence in depth): only lt/pr/lpr/lget/lst are ever sent."""
 import os, re, time
 import paramiko
+import moshell_parser as P
 
 ALLOWED = ('lt', 'pr', 'lpr', 'lget', 'lst', 'mom', 'momrf', 'momt')   # last three: read-only MOM metadata
 PROMPT = re.compile(r'(?:^|\n)[^\s>]+> ?$')
@@ -24,8 +25,11 @@ class LiveTransport:
     live = True
     collect_mom = True      # may run read-only mom/momrf/momt for model construction
 
-    def __init__(self, env_path=ENV, timeout=60, moshell_cmd='moshell'):
+    def __init__(self, env_path=ENV, timeout=60, moshell_cmd='moshell', write_enabled=None, write_nodes=None):
         self._e = _load_env(env_path); self.timeout = timeout; self.moshell_cmd = moshell_cmd
+        # Writes are OFF by default. Enabled only by TELECOM_WRITE_ENABLED=1 AND a node allowlist (TELECOM_WRITE_NODES, ManagedElement ids, comma separated)
+        self.write_enabled = (os.environ.get('TELECOM_WRITE_ENABLED') == '1') if write_enabled is None else bool(write_enabled)
+        self.write_nodes = {x.strip() for x in (os.environ.get('TELECOM_WRITE_NODES', '') if write_nodes is None else ','.join(write_nodes)).split(',') if x.strip()}
         self._c = None; self._ch = None; self.root = None; self.release = None
 
     def _read_until_prompt(self, limit):   # prompt is tested on the tail only: MOM dumps are many MB
@@ -57,14 +61,26 @@ class LiveTransport:
         self.release = m.group(1); self.root = 'ManagedElement=' + r.group(1)
         return {'release': self.release, 'root': self.root}
 
-    def run(self, command, timeout=None):
-        if command.split()[0] not in ALLOWED: raise PermissionError('Command not read-only')
-        if not re.fullmatch(r'[\w ^$=,.\-]+', command): raise PermissionError('Unsafe characters in command')
+    def _exec(self, command, timeout=None):
         self._ch.send(command + '\n')
         out = self._read_until_prompt(timeout or self.timeout)
         lines = out.split('\n')
         if lines and command in lines[0]: lines = lines[1:]          # drop echo
         return '\n'.join(lines)
+
+    def run(self, command, timeout=None):
+        if command.split()[0] not in ALLOWED: raise PermissionError('Command not read-only')
+        if not re.fullmatch(r'[\w ^$=,.\-]+', command): raise PermissionError('Unsafe characters in command')
+        return self._exec(command, timeout)
+
+    def can_write(self, root): return self.write_enabled and root in self.write_nodes
+
+    def write(self, command, timeout=None):
+        """Only 'lset ^<full LDN>$ <attr> <int|bool>' on an authorized node's own tree."""
+        m = P.WRITE_RE.fullmatch(command)
+        if not m: raise PermissionError('Not a permitted write command')
+        if not self.can_write(self.root) or not m.group(1).startswith(self.root + ','): raise PermissionError('Write not enabled/authorized for this node')
+        return self._exec(command, timeout)
 
     def close(self):
         for o in (self._ch, self._c):

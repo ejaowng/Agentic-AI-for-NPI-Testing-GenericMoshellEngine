@@ -72,3 +72,7 @@ def parse_get_table(text):
         m = re.match(r'([A-Za-z]\w*=\S+)\s+([A-Za-z_]\w*)(?:\s+(.*))?$', line.strip())   # attribute names wider than the column are separated by one space
         if m: rows.append(dict(mo=m.group(1), attribute=m.group(2), **parse_value(m.group(3))))
     return rows
+
+
+# The single write form the engine can emit (from M3 'update' proposals): lset ^<full LDN>$ <attribute> <int|bool>
+WRITE_RE = re.compile(r'lset \^([A-Za-z][\w=,.\-]*)\$ ([A-Za-z]\w*) (-?\d+|true|false)')

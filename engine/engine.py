@@ -16,7 +16,7 @@ class Engine:
     def __init__(self, transport=None, generator=None, replay_release_override=False, store=None, log=None):
         self.g = generator or Generator(); self.k = self.g.r.k; self.t = transport
         self.override = replay_release_override   # only for offline replay of a different MOM release
-        self.store = store; self.log = log; self._models = {}; self.model_info = None
+        self.store = store; self.log = log; self._models = {}; self.model_info = None; self.on_raw = None
 
     # ---------- knowledge ----------
     def _prep(self):
@@ -83,6 +83,7 @@ class Engine:
         if command.split()[0] not in ('lt', 'pr', 'lpr', 'lget', 'lst'): raise PermissionError('Command not read-only')
         text = self.t.run(command)
         out['commands'].append(command)
+        if self.on_raw: self.on_raw(command, text)
         if P.has_error(text): raise RuntimeError('Moshell error output for: ' + command)
         return text
 
@@ -108,6 +109,16 @@ class Engine:
             except Exception: pass
         return out
 
+    def read_one(self, out, mo, t, root, a, check_unique=True):
+        """Verified single read inside an open session. t = LDN without the ManagedElement root. Raises ValueError if unverified."""
+        full = t if t == root else root + ',' + t
+        p = self.g.generate('read', mo, full, a)       # M1/M2/M3 validation + command (full LDN, as Moshell anchors on it)
+        if p['status'] != 'PROPOSED': raise PermissionError('%s: %s' % (a, p.get('reason', 'rejected')))
+        if check_unique and P.parse_pr(self._run(out, p['commands'][1])) != [t]: raise ValueError('Target not uniquely verified: ' + t)
+        rows = P.parse_get_table(self._run(out, p['commands'][-1]))
+        if len(rows) != 1 or rows[0]['mo'] != t.split(',')[-1] or rows[0]['attribute'] != a: raise ValueError('Unverified read result for %s %s' % (t, a))
+        return {k: v for k, v in rows[0].items() if k not in ('mo', 'attribute')}
+
     def read_attributes(self, mo, attributes, ldn=None, name_filter=None):
         """Read one or more attributes. Without ldn: discover instances of the class first (generic)."""
         out = {'operation': 'read', 'commands': [], 'live': bool(getattr(self.t, 'live', False)), 'status': 'BLOCKED'}
@@ -128,16 +139,8 @@ class Engine:
             if not targets: return self._blocked(out, 'No matching instance found')
             results = []
             for t in targets:
-                full = t if t == root else root + ',' + t; row = {'ldn': t, 'attributes': {}}
-                last = t.split(',')[-1]
-                for a in attributes:
-                    p = self.g.generate('read', mo, full, a)       # M1/M2/M3 validation + command (full LDN, as Moshell anchors on it)
-                    if p['status'] != 'PROPOSED': return self._blocked(out, '%s: %s' % (a, p.get('reason', 'rejected')))
-                    if ldn is not None or a == attributes[0]:      # uniqueness check once per target (exact LDN)
-                        if P.parse_pr(self._run(out, p['commands'][1])) != [t]: return self._blocked(out, 'Target not uniquely verified: ' + t, 'ERROR')
-                    rows = P.parse_get_table(self._run(out, p['commands'][-1]))
-                    if len(rows) != 1 or rows[0]['mo'] != last or rows[0]['attribute'] != a: return self._blocked(out, 'Unverified read result for %s %s' % (t, a), 'ERROR')
-                    row['attributes'][a] = {k: v for k, v in rows[0].items() if k not in ('mo', 'attribute')}
+                row = {'ldn': t, 'attributes': {}}
+                for i, a in enumerate(attributes): row['attributes'][a] = self.read_one(out, mo, t, root, a, check_unique=(ldn is not None or i == 0))
                 results.append(row)
             out.update(status='SUCCESS', reason='Read-only operation completed', class_=self.k.resolve(mo), results=results)
             out['class'] = out.pop('class_')

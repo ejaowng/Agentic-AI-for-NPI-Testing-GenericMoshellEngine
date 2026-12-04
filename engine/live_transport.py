@@ -5,7 +5,7 @@ Read-only enforced here too (defence in depth): only lt/pr/lpr/lget/lst are ever
 import os, re, time
 import paramiko
 
-ALLOWED = ('lt', 'pr', 'lpr', 'lget', 'lst')
+ALLOWED = ('lt', 'pr', 'lpr', 'lget', 'lst', 'mom', 'momrf', 'momt')   # last three: read-only MOM metadata
 PROMPT = re.compile(r'(?:^|\n)[^\s>]+> ?$')
 ANSI = re.compile(r'\x1b(\[[0-9;?]*[A-Za-z]|\][^\x07]*\x07)')
 ENV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'input', 'mission.env')
@@ -22,17 +22,18 @@ def _load_env(path=ENV):
 
 class LiveTransport:
     live = True
+    collect_mom = True      # may run read-only mom/momrf/momt for model construction
 
     def __init__(self, env_path=ENV, timeout=60, moshell_cmd='moshell'):
         self._e = _load_env(env_path); self.timeout = timeout; self.moshell_cmd = moshell_cmd
         self._c = None; self._ch = None; self.root = None; self.release = None
 
-    def _read_until_prompt(self, limit):
+    def _read_until_prompt(self, limit):   # prompt is tested on the tail only: MOM dumps are many MB
         buf = ''; end = time.time() + limit
         while time.time() < end:
             if self._ch.recv_ready():
                 buf += ANSI.sub('', self._ch.recv(65536).decode('utf-8', 'replace').replace('\r', ''))
-                if PROMPT.search(buf): return buf
+                if PROMPT.search(buf[-300:]): return buf
             else:
                 if self._ch.exit_status_ready(): break
                 time.sleep(0.1)
@@ -56,11 +57,11 @@ class LiveTransport:
         self.release = m.group(1); self.root = 'ManagedElement=' + r.group(1)
         return {'release': self.release, 'root': self.root}
 
-    def run(self, command):
+    def run(self, command, timeout=None):
         if command.split()[0] not in ALLOWED: raise PermissionError('Command not read-only')
         if not re.fullmatch(r'[\w ^$=,.\-]+', command): raise PermissionError('Unsafe characters in command')
         self._ch.send(command + '\n')
-        out = self._read_until_prompt(self.timeout)
+        out = self._read_until_prompt(timeout or self.timeout)
         lines = out.split('\n')
         if lines and command in lines[0]: lines = lines[1:]          # drop echo
         return '\n'.join(lines)

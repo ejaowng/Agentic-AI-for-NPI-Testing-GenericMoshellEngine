@@ -24,6 +24,7 @@ class EngineServer(Server):
         super().__init__(); self.engine = engine or Engine()
 
     def call(self, name, args):
+        self.engine._prep(); self.g = self.engine.g; self.k = self.engine.k    # original tools use the node-matched model
         spec = next((t['inputSchema'] for t in NEW if t['name'] == name), None)
         if spec is None: return super().call(name, args)
         if not isinstance(args, dict) or not set(spec['required']) <= args.keys() or not args.keys() <= spec['properties'].keys() or any(not _valid(v, spec['properties'][k]) for k, v in args.items()): raise ValueError('Invalid tool arguments')

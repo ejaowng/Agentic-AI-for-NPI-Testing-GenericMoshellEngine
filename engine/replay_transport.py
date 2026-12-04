@@ -25,15 +25,14 @@ class ReplayTransport:
             return '\n'.join('%d %s' % (i, l) for i, l in enumerate(self.mos) if re.search(r'(^|,)' + pat.pattern, l, re.I)) + '\n'
         if parts[0] in ('lpr', 'lget'):
             ldn = parts[1].strip('^$')
-            ldn = ldn.split(',', 1)[1] if ldn.startswith('ManagedElement=') else ldn
+            ldn = ldn.split(',', 1)[1] if ldn.startswith('ManagedElement=') else ldn      # live Moshell anchors on the full LDN
             mo = self.mos.get(ldn)
-            if mo is None: return ''
-            if parts[0] == 'lpr': return '%d %s\n' % (mo['proxy'], ldn)
-            attrs = parts[2].strip('^$') if len(parts) > 2 else None
-            sel = {k: v for k, v in mo['attributes'].items() if attrs is None or k.casefold() == attrs.casefold()}
-            bar = '=' * 100; lines = [bar, '%d %s' % (mo['proxy'], ldn), bar]
-            for k, v in sel.items():
-                lines.append('%-36s %s' % (k, v['raw']))
-                lines += [' >>> ' + i for i in v.get('items', [])]
-            return '\n'.join(lines) + '\n'
+            bar = '=' * 100
+            if parts[0] == 'lpr': return '%s\nProxy  MO\n%s\n' % (bar, bar) + ('%5d  %s\n' % (mo['proxy'], ldn) if mo else '')
+            if mo is None: return '%s\nMO  Attribute  Value\n%s\n%s\nTotal: 0 MOs\n' % (bar, bar, bar)
+            attr = parts[2].strip('^$'); lines = [bar, 'MO                                                      Attribute         Value', bar]
+            for k, v in mo['attributes'].items():
+                if k.casefold() == attr.casefold():
+                    lines.append('%-55s  %-30s  %s' % (ldn.split(',')[-1], k, v['raw'])); lines += [' >>> ' + i for i in v.get('items', [])]
+            return '\n'.join(lines + [bar, 'Total: 1 MOs']) + '\n'
         raise ValueError('Unsupported replay command: ' + command)

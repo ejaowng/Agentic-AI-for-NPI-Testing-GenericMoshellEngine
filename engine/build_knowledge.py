@@ -4,8 +4,12 @@ from pathlib import Path
 from collections import Counter
 
 def build(src, out):
-    out.mkdir(parents=True, exist_ok=True)
     files={k:next(src.glob(p)) for k,p in {'detail':'*143619*.log','constraints':'*143646*.log','tree':'*143712*.log','summary':'mom.txt'}.items()}
+    return build_files(files, out)
+
+def build_files(files, out):
+    """files: {'detail': path(mom . .), 'constraints': path(momrf . .), 'tree': path(momt), 'summary': path(mom .)}."""
+    out.mkdir(parents=True, exist_ok=True)
     data={k:p.read_text(encoding='cp1252',errors='replace').splitlines() for k,p in files.items()}
     versions={k:sorted(set(re.findall(r'MSRBS_NODE_MODEL_\S+', '\n'.join(v[:10])))) for k,v in data.items()}
     if len({tuple(v) for v in versions.values()})!=1 or not versions['detail']: raise ValueError(versions)

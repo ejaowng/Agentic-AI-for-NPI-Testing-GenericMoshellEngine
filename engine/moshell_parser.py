@@ -55,3 +55,20 @@ def parse_pr(text):
         m = re.fullmatch(r'\s*\d+\s+([A-Za-z]\w*=\S+)\s*', line)
         if m: out.append(m.group(1))
     return out
+
+
+def parse_get_table(text):
+    """Parse lget output with an attribute filter (live format): header 'MO  Attribute  Value', rows
+    '<last RDN>  <attribute>  <value>' (value may be empty; continuation lines start with '>>>').
+    Returns list of {'mo': last RDN, 'attribute', ...value fields}."""
+    rows, state = [], 0
+    for line in text.replace('\r', '').split('\n'):
+        if BAR.fullmatch(line.strip()) or re.fullmatch(r'={20,}', line.strip()):
+            state += 1; continue
+        if state < 2: continue
+        if line.lstrip().startswith('>>>'):
+            if rows: rows[-1].setdefault('items', []).append(line.strip()[3:].strip())
+            continue
+        m = re.match(r'([A-Za-z]\w*=\S+)\s+([A-Za-z_]\w*)(?:\s+(.*))?$', line.strip())   # attribute names wider than the column are separated by one space
+        if m: rows.append(dict(mo=m.group(1), attribute=m.group(2), **parse_value(m.group(3))))
+    return rows

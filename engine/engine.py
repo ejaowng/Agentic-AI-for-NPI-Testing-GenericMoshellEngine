@@ -4,6 +4,8 @@ A transport is any object with: live(bool), open() -> {'release','root'}, run(co
 """
 import re
 from command_generator import Generator
+from reasoning import Reasoner
+from query_knowledge import Knowledge
 import moshell_parser as P
 
 MAX_INSTANCES = 50          # safety cap on instances read per request
@@ -11,14 +13,25 @@ MAX_ATTRS = 50
 
 
 class Engine:
-    def __init__(self, transport=None, generator=None, replay_release_override=False):
+    def __init__(self, transport=None, generator=None, replay_release_override=False, store=None, log=None):
         self.g = generator or Generator(); self.k = self.g.r.k; self.t = transport
         self.override = replay_release_override   # only for offline replay of a different MOM release
+        self.store = store; self.log = log; self._models = {}; self.model_info = None
 
-    # ---------- knowledge (offline) ----------
-    def find_mo(self, term): return {'matches': self.k.search(term)}
+    # ---------- knowledge ----------
+    def _prep(self):
+        """With a live transport + store, bind to the node's exact-release model before answering knowledge queries."""
+        if self.store is None or self.t is None or self.override or self.model_info: return
+        try: self.t.open(); self._use_model(self.t.release)
+        except Exception: pass
+        finally:
+            try: self.t.close()
+            except Exception: pass
+
+    def find_mo(self, term): self._prep(); return {'matches': self.k.search(term)}
 
     def describe_mo(self, mo):
+        self._prep()
         n = self.k.resolve(mo); c = self.k.model['classes'][n]
         return {'class': n, 'description': (c.get('summary') or {}).get('description', ''),
                 'attribute_count': len(c['attributes']), 'action_count': len(c['actions']),
@@ -26,15 +39,17 @@ class Engine:
                 'ldn_paths': [p for p in self._paths(n)]}
 
     def list_attributes(self, mo):
+        self._prep()
         n = self.k.resolve(mo); a = self.k.model['classes'][n]['attributes']
         return {'class': n, 'attributes': [{'name': x, 'type': d['type'], 'flags': d.get('flags', [])} for x, d in sorted(a.items())]}
 
     def list_children(self, mo):
+        self._prep()
         n = self.k.resolve(mo)
         return {'class': n, 'children': sorted({x['child'] for x in self.k.model['containment'] if x['parent'] == n}),
                 'parents': sorted({x['parent'] for x in self.k.model['containment'] if x['child'] == n})}
 
-    def get_attribute(self, mo, attribute): return self.k.attribute(mo, attribute)
+    def get_attribute(self, mo, attribute): self._prep(); return self.k.attribute(mo, attribute)
 
     def _paths(self, cls):
         leaf = cls.rsplit('.', 1)[-1]; out = []
@@ -44,8 +59,20 @@ class Engine:
         return out
 
     # ---------- execution (read-only) ----------
+    def _use_model(self, release):
+        """Select (or build, read-only) the knowledge model for this exact release. Raises PermissionError if none."""
+        if release not in self._models:
+            try: path, how = self.store.ensure(release, self.t, self.log)
+            except Exception as ex: raise PermissionError('No valid knowledge model for node release (%s: %s)' % (type(ex).__name__, ex))
+            self._models[release] = (Generator(Reasoner(Knowledge(path))), how)
+        self.g, how = self._models[release]; self.k = self.g.r.k; self.model_info = {'release': release, 'how': how}
+        return how
+
     def _session(self, out):
         info = self.t.open()
+        if self.store is not None and not self.override:
+            try: out['model'] = self._use_model(info['release'])
+            except PermissionError: self.t.close(); raise
         out['node_release'] = info['release']; out['model_release'] = self.k.model['release']
         if info['release'] != self.k.model['release']:
             if not self.override: raise PermissionError('Node MOM release differs from model release; blocked')
@@ -102,12 +129,15 @@ class Engine:
             results = []
             for t in targets:
                 full = t if t == root else root + ',' + t; row = {'ldn': t, 'attributes': {}}
+                last = t.split(',')[-1]
                 for a in attributes:
-                    p = self.g.generate('read', mo, full, a)       # M1/M2/M3 validation + command
+                    p = self.g.generate('read', mo, full, a)       # M1/M2/M3 validation + command (full LDN, as Moshell anchors on it)
                     if p['status'] != 'PROPOSED': return self._blocked(out, '%s: %s' % (a, p.get('reason', 'rejected')))
-                    mos = P.parse_get(self._run(out, p['commands'][-1].replace('^' + root + ',', '^', 1)))
-                    if len(mos) != 1 or mos[0]['ldn'] != t or a not in mos[0]['attributes']: return self._blocked(out, 'Unverified read result for %s %s' % (t, a), 'ERROR')
-                    row['attributes'][a] = mos[0]['attributes'][a]
+                    if ldn is not None or a == attributes[0]:      # uniqueness check once per target (exact LDN)
+                        if P.parse_pr(self._run(out, p['commands'][1])) != [t]: return self._blocked(out, 'Target not uniquely verified: ' + t, 'ERROR')
+                    rows = P.parse_get_table(self._run(out, p['commands'][-1]))
+                    if len(rows) != 1 or rows[0]['mo'] != last or rows[0]['attribute'] != a: return self._blocked(out, 'Unverified read result for %s %s' % (t, a), 'ERROR')
+                    row['attributes'][a] = {k: v for k, v in rows[0].items() if k not in ('mo', 'attribute')}
                 results.append(row)
             out.update(status='SUCCESS', reason='Read-only operation completed', class_=self.k.resolve(mo), results=results)
             out['class'] = out.pop('class_')

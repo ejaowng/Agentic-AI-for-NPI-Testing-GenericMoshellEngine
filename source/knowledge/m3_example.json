@@ -1,0 +1,73 @@
+{
+  "operation": "update",
+  "status": "PROPOSED",
+  "commands": [
+    "lt ^NRCellRelation$",
+    "lpr ^ManagedElement=1,GNBCUCPFunction=1,NRCellCU=1,NRCellRelation=2$",
+    "lget ^ManagedElement=1,GNBCUCPFunction=1,NRCellCU=1,NRCellRelation=2$ ^sCellCandidate$",
+    "lset ^ManagedElement=1,GNBCUCPFunction=1,NRCellCU=1,NRCellRelation=2$ sCellCandidate 1",
+    "lget ^ManagedElement=1,GNBCUCPFunction=1,NRCellCU=1,NRCellRelation=2$ ^sCellCandidate$"
+  ],
+  "execution_authorized": false,
+  "model_release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+  "runtime_verified": false,
+  "class": "GNBCUCP.NRCellRelation",
+  "target_ldn": "ManagedElement=1,GNBCUCPFunction=1,NRCellCU=1,NRCellRelation=2",
+  "runtime_requirements": [
+    "Verify live release matches model",
+    "Use same node and session for discovery and operation",
+    "Require exactly one matching MO and exact returned LDN and model class",
+    "Stop on ambiguity or mismatch",
+    "Explicit user approval and target allowlist",
+    "Verify operational preconditions and transaction requirements",
+    "Capture original state/value; verify result and define recovery before execution"
+  ],
+  "reasoning": {
+    "operation": "update",
+    "class": "GNBCUCP.NRCellRelation",
+    "attribute": "sCellCandidate",
+    "model_release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+    "status": "VALID",
+    "write_authorized": false,
+    "checks": [
+      "attribute exists",
+      "scalar type checked",
+      "supported explicit ranges checked"
+    ],
+    "operational_preconditions_verified": false,
+    "type": "enumRef:GNBCUCP.SCellCandidate",
+    "flags": [],
+    "source": {
+      "source": "detail",
+      "line": 7274
+    },
+    "constraints": {
+      "range": {
+        "raw": "0,1,2",
+        "flags": [],
+        "source": {
+          "source": "constraints",
+          "line": 459
+        }
+      },
+      "default": {
+        "raw": "0 (NOT_ALLOWED)",
+        "flags": [],
+        "source": {
+          "source": "constraints",
+          "line": 5401
+        }
+      }
+    },
+    "operational_notes": [],
+    "enum_label": "ALLOWED",
+    "enum_source": {
+      "source": "detail",
+      "line": 69520
+    },
+    "normalized_value": 1,
+    "reason": "Supported static checks passed; not permission to execute; operational rules and runtime state pending"
+  },
+  "reason": "Conditional write proposal only",
+  "mutation_blocked": true
+}

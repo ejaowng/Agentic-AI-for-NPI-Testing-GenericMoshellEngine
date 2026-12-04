@@ -1,0 +1,56 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN",
+ "node_root": "ManagedElement=1687302_CGNB_PLGNR02",
+ "created": 1796409984,
+ "expires": 1796411784,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "NRCellDU",
+    "attribute": "cellReservedForOperator",
+    "value": "RESERVED",
+    "instance": "1687302_3001_0001_10",
+    "ldn": "ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10"
+   },
+   "class": "GNBDU.NRCellDU",
+   "ldn": "GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10",
+   "attribute": "cellReservedForOperator",
+   "type": "enumRef:GNBDU.CellReservedForOperator",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "1 (NOT_RESERVED)",
+    "value": 1
+   },
+   "requested": {
+    "value": 0,
+    "enum_label": "RESERVED"
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ cellReservedForOperator 0",
+   "readback_command": "lget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ ^cellReservedForOperator$",
+   "restore_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ cellReservedForOperator 1",
+   "findings": [],
+   "prerequisites": {
+    "referenced_attribute_values": {},
+    "evaluations": [],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": true,
+    "gaps": []
+   },
+   "uncertainties": [
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "EXECUTABLE"
+  }
+ ],
+ "plan_id": "a6fc3215f2d94518",
+ "state": {
+  "status": "PLANNED"
+ }
+}

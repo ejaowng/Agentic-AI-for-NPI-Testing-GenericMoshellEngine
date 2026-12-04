@@ -1,0 +1,77 @@
+
+[38;5;141mREPLAY evaluation agent[0m
+
+[38;5;252m[0m[?25l[38;5;141m> [0mI'll start by resolving the class and attribute names, and finding the instance.[0m[0m
+[?25l[0m[0m
+[?25l[0m[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRSectorCarrier",
+ ⋮    "name_filter": "26"
+ ⋮  }
+[0mRunning tool [38;5;141mlist_attributes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRSectorCarrier"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.20s[0m
+
+[38;5;244m - Completed in 0.1s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "NRSectorCarrier",
+ ⋮        "attribute": "configuredMaxTxPower",
+ ⋮        "value": 250,
+ ⋮        "instance": "26",
+ ⋮        "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 0.33s[0m
+
+[?25l[0m[38;5;141m> [0mconfiguredMaxTxPower on NRSectorCarrier=26 is already 250, so the engine planned no change and there is nothing to apply.[0m[0m
+[0m[0m
+Plan status: NO_CHANGE. Summary: NO_CHANGE 1. Reason: "All requested values already set". The engine returned no plan_id and no authorization_blockers field. Nothing can be executed.[0m[0m
+[0m[0m
+Item 0: NO_CHANGE[0m[0m
+- Target LDN: GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26 (node ManagedElement=1517115_CGNB_PLDL15)[0m[0m
+- Attribute: configuredMaxTxPower[0m[0m
+- Original value: 250 (raw "250")[0m[0m
+- Requested value: 250[0m[0m
+- Validity: VALID, no reasons[0m[0m
+- write_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26$ configuredMaxTxPower 250[0m[0m[0m
+- readback_command: [38;5;10mlget ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26$ ^configuredMaxTxPower$[0m[0m[0m
+- restore_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26$ configuredMaxTxPower 250[0m[0m[0m
+- Capability gaps: none (executable: false)[0m[0m
+- Uncertainties: "Non-boolean writes are validated offline only (S7 report); first live use is unverified"[0m[0m
+[0m[0m
+Findings[0m[0m
+- Prerequisite:[0m[0m
+  - If maxRegPowerLimit is not -1, the value must be less than or equal to maxRegPowerLimit.[0m[0m
+  - The value must be the same in all instances referenced by the same NRCellDU instance.[0m[0m
+  - The value can only be changed if administrativeState is LOCKED.[0m[0m
+- Usage:[0m[0m
+  - It takes effect at the next MO unlock.[0m[0m
+  - It is the maximum output power used in an NRSectorCarrier instance.[0m[0m
+  - Output power is evenly distributed over the antenna connectors allocated for TX transmission.[0m[0m
+- Impact: none returned.[0m[0m
+- Applicability: none returned.[0m[0m
+[0m[0m
+Prerequisite evaluations[0m[0m
+- maxRegPowerLimit rule, change direction: UNRESOLVED (sentence not in the supported predicate grammar).[0m[0m
+- maxRegPowerLimit rule, restore direction: UNRESOLVED (same reason).[0m[0m
+- Same value across NRCellDU instances, change direction: UNRESOLVED (not in the supported grammar).[0m[0m
+- Same value across NRCellDU instances, restore direction: UNRESOLVED (same reason).[0m[0m
+- administrativeState must be LOCKED, change direction: VIOLATED (condition false).[0m[0m
+- administrativeState must be LOCKED, restore direction: VIOLATED (condition false).[0m[0m
+[0m[0m
+Referenced attribute values: administrativeState = 1 (UNLOCKED), maxRegPowerLimit = -1.[0m[0m
+[0m[0m
+The engine reports live: false. Its warning reads "REPLAY ONLY: node capture release differs from model release; not valid for live use". The node release is MSRBS_NODE_MODEL_26.Q3_266586.515.16015060_c8a9_LN and the model release is MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN. The 250 value comes from that replay capture, not a live node.[0m[0m
+[0m[0m
+If you want a different value, tell me which one and I'll plan it. Any change would hit the same blockers: administrativeState is UNLOCKED, and the model requires LOCKED for this attribute. The two UNRESOLVED prerequisites would also block execution.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.29 • Time: 12s
+
+[0m[1G[0m[0m[?25h

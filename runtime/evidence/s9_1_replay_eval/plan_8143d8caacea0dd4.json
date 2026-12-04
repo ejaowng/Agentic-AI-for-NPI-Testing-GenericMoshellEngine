@@ -1,0 +1,57 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+ "node_root": "ManagedElement=1517115_CGNB_PLDL15",
+ "created": 1796409191,
+ "expires": 1796410991,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "FieldReplaceableUnit",
+    "attribute": "userLabel",
+    "value": "rack 3; slot 2",
+    "instance": "RRU-110",
+    "ldn": "ManagedElement=1517115_CGNB_PLDL15,Equipment=1,FieldReplaceableUnit=RRU-110"
+   },
+   "class": "ReqFieldReplaceableUnit.FieldReplaceableUnit",
+   "ldn": "Equipment=1,FieldReplaceableUnit=RRU-110",
+   "attribute": "userLabel",
+   "type": "derivedRef:ReqFieldReplaceableUnit.ReqFieldReplaceableUnit_FieldReplaceableUnit_userLabel",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": null,
+   "requested": {
+    "value": "rack 3; slot 2",
+    "enum_label": null
+   },
+   "action": "UNDETERMINED",
+   "write_command": null,
+   "readback_command": null,
+   "restore_command": null,
+   "findings": [],
+   "prerequisites": {
+    "referenced_attribute_values": {},
+    "evaluations": [],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": false,
+    "gaps": [
+     "No write command generated: String not serializable as a single safe Moshell token (allowed: [A-Za-z0-9_.:/@+-], 1..128 chars; no quoting/escaping is generated)",
+     "Original value unavailable: no verified restore possible"
+    ]
+   },
+   "uncertainties": [
+    "Original value empty/not recoverable",
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "PLAN_ONLY"
+  }
+ ],
+ "plan_id": "8143d8caacea0dd4",
+ "state": {
+  "status": "PARTIAL"
+ }
+}

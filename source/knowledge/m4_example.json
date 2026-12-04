@@ -1,0 +1,22 @@
+{
+  "status": "SUCCESS",
+  "node": "DEMO",
+  "operation": "read",
+  "events": [
+    {
+      "command": "lt ^NRCellDU$",
+      "ok": true
+    },
+    {
+      "command": "lpr ^GNBDUFunction=1,NRCellDU=1$",
+      "ok": true
+    },
+    {
+      "command": "lget ^GNBDUFunction=1,NRCellDU=1$ ^administrativeState$",
+      "ok": true
+    }
+  ],
+  "live": false,
+  "result": 1,
+  "reason": "Read-only operation completed"
+}

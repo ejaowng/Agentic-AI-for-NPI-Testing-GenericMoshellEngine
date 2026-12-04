@@ -1,0 +1,61 @@
+{
+  "release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+  "counts": {
+    "attributes": 7487,
+    "actions": 189,
+    "structs": 1228,
+    "enums": 827,
+    "derived_types": 3792,
+    "range": 5045,
+    "default": 4172,
+    "length": 574
+  },
+  "unique_classes": 855,
+  "unique_attributes": 7487,
+  "unique_actions": 189,
+  "unique_enums": 827,
+  "unique_structs": 282,
+  "unique_derived_types": 3792,
+  "containment_edges": 876,
+  "relationship_rows": 599,
+  "ldn_paths": 876,
+  "unmatched_constraints": 0,
+  "issues": [],
+  "attribute_constraint_coverage": {
+    "range": 4150,
+    "default": 3492,
+    "length": 574
+  },
+  "summary_member_gaps": [],
+  "unresolved_containment_classes": [
+    "GNBCUCP.BlockedGNodeB",
+    "GNBCUCP.NRFreqRelationTemplate",
+    "GNBCUCP.Nccm",
+    "GNBCUCP.NccmUeCfg",
+    "ReqAntennaSystem.TmfConfiguration",
+    "ReqCcLink.CcLink",
+    "ReqExtOamAgent.ExtOamAgent",
+    "ReqOpmUnit.OpmUnit",
+    "ReqThirdPartyRiPort.ThirdPartyRiPort"
+  ],
+  "unresolved_reference_classes": [
+    "ECIM_CertM.EnrollmentServer",
+    "ECIM_CertM.NodeCredential",
+    "ECIM_CertM.TrustCategory",
+    "ECIM_SysM.CliTls",
+    "ECIM_SysM.NetconfTls",
+    "GNBCUCP.NRFreqRelationTemplate",
+    "ReqCcLink.CcLink",
+    "ReqOpmUnit.OpmUnit",
+    "ReqThirdPartyRiPort.ThirdPartyRiPort"
+  ],
+  "flag_mismatches": 0,
+  "unresolved_enum_types": [],
+  "source_encoding": "cp1252 with replacement; original source hashes retained",
+  "replacement_characters": {
+    "detail": 0,
+    "constraints": 0,
+    "tree": 0,
+    "summary": 0
+  }
+}

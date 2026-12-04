@@ -1,0 +1,58 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN",
+ "node_root": "ManagedElement=1687302_CGNB_PLGNR02",
+ "created": 1796410014,
+ "expires": 1796411814,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "GNBDU.NRCellDU",
+    "attribute": "userLabel",
+    "value": "S92-test",
+    "instance": "1687302_3001_0001_10",
+    "ldn": "ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10"
+   },
+   "class": "GNBDU.NRCellDU",
+   "ldn": "GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10",
+   "attribute": "userLabel",
+   "type": "derivedRef:GNBDU.UserLabel",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "1687302_3001_0001_10;n77_MC;GNR02",
+    "value": "1687302_3001_0001_10;n77_MC;GNR02"
+   },
+   "requested": {
+    "value": "S92-test",
+    "enum_label": null
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ userLabel S92-test",
+   "readback_command": "lget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ ^userLabel$",
+   "restore_command": null,
+   "findings": [],
+   "prerequisites": {
+    "referenced_attribute_values": {},
+    "evaluations": [],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": false,
+    "gaps": [
+     "No restore command generated for original value '1687302_3001_0001_10;n77_MC;GNR02': String not serializable as a single safe Moshell token (allowed: [A-Za-z0-9_.:/@+-], 1..128 chars; no quoting/escaping is generated)"
+    ]
+   },
+   "uncertainties": [
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "PLAN_ONLY"
+  }
+ ],
+ "plan_id": "1d2a40bde9879f6e",
+ "state": {
+  "status": "PARTIAL"
+ }
+}

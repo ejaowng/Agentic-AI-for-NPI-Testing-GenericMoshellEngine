@@ -1,0 +1,31 @@
+
+[38;5;141mTelecom Engine agent ready (LIVE, read-only). Describe what you want to read from the node.[0m
+
+[38;5;252m[0m[?25l[?25l[0m[0mRunning tool [38;5;141mrestore_plan[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "plan_id": "1560d156b582d9c1"
+ ⋮  }
+[0m[38;5;244m - Completed in 13.371s[0m
+
+[?25l[0m[38;5;141m> [0mRestore of plan 1560d156b582d9c1 finished with status SUCCESS. The engine reported "Original values restored and verified by readback".[0m[0m
+[0m[0m
+- operation: restore[0m[0m
+- live: true[0m[0m
+- model: reused[0m[0m
+- node_release: MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN[0m[0m
+- model_release: MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN[0m[0m
+- evidence: /mnt/c/Users/ejaowng/workspace/test-automation-team_2/engine/../runtime/evidence/1560d156b582d9c1/restore_1796410973.jsonl[0m[0m
+- recovery: GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10, attribute dlDmrsMuxSinrThresh, restored: true[0m[0m
+[0m[0m
+Commands the engine ran:[0m[0m
+1. [38;5;10mlt ^NRCellDU$[0m[0m[0m
+2. [38;5;10mlpr ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$[0m[0m[0m
+3. [38;5;10mlget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ ^dlDmrsMuxSinrThresh$[0m[0m[0m
+4. [38;5;10mlpr ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$[0m[0m[0m
+5. [38;5;10mlget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ ^dlDmrsMuxSinrThresh$[0m[0m[0m
+6. [38;5;10mlset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ dlDmrsMuxSinrThresh 0[0m[0m[0m
+7. [38;5;10mlget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ ^dlDmrsMuxSinrThresh$[0m[0m[0m
+[38;5;8m
+ ▸ Credits: 0.15 • Time: 20s
+
+[0m[1G[0m[0m[?25h

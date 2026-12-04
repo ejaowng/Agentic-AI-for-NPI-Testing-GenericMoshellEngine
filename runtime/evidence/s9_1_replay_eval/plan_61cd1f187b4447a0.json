@@ -1,0 +1,216 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+ "node_root": "ManagedElement=1517115_CGNB_PLDL15",
+ "created": 1796409126,
+ "expires": 1796410926,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "NRCellDU",
+    "attribute": "cellBarred",
+    "value": "BARRED",
+    "instance": "1517115_3001_0001_10",
+    "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10"
+   },
+   "class": "GNBDU.NRCellDU",
+   "ldn": "GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10",
+   "attribute": "cellBarred",
+   "type": "enumRef:GNBDU.CellBarred",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "1 (NOT_BARRED)",
+    "value": 1
+   },
+   "requested": {
+    "value": 0,
+    "enum_label": "BARRED"
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ cellBarred 0",
+   "readback_command": "lget ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ^cellBarred$",
+   "restore_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ cellBarred 1",
+   "findings": [
+    {
+     "id": "5924af4dd82839bd",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20056
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": []
+     },
+     "predicate": null
+    },
+    {
+     "id": "de11c3c5b1f74169",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20056
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": []
+     },
+     "predicate": null
+    },
+    {
+     "id": "ea423bc4f087c265",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20056
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": [
+       "NRSectorCarrier"
+      ]
+     },
+     "predicate": null
+    }
+   ],
+   "prerequisites": {
+    "referenced_attribute_values": {},
+    "evaluations": [
+     {
+      "finding_id": "5924af4dd82839bd",
+      "category": "prerequisite",
+      "text": "When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "5924af4dd82839bd",
+      "category": "prerequisite",
+      "text": "When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "de11c3c5b1f74169",
+      "category": "prerequisite",
+      "text": "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "de11c3c5b1f74169",
+      "category": "prerequisite",
+      "text": "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "ea423bc4f087c265",
+      "category": "prerequisite",
+      "text": "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "ea423bc4f087c265",
+      "category": "prerequisite",
+      "text": "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     }
+    ],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": true,
+    "gaps": []
+   },
+   "uncertainties": [
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "EXECUTABLE"
+  },
+  {
+   "index": 1,
+   "request": {
+    "mo": "NRCellCU",
+    "attribute": "relaxedRrmMeasEnabled",
+    "value": true,
+    "instance": "1517115_3001_0001_10",
+    "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10"
+   },
+   "class": "GNBCUCP.NRCellCU",
+   "ldn": "GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10",
+   "attribute": "relaxedRrmMeasEnabled",
+   "type": "boolean",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "false",
+    "value": false
+   },
+   "requested": {
+    "value": true,
+    "enum_label": null
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10$ relaxedRrmMeasEnabled true",
+   "readback_command": "lget ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10$ ^relaxedRrmMeasEnabled$",
+   "restore_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10$ relaxedRrmMeasEnabled false",
+   "findings": [],
+   "prerequisites": {
+    "referenced_attribute_values": {},
+    "evaluations": [],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": true,
+    "gaps": []
+   },
+   "uncertainties": [],
+   "disposition": "EXECUTABLE"
+  }
+ ],
+ "plan_id": "61cd1f187b4447a0",
+ "state": {
+  "status": "PLANNED"
+ }
+}

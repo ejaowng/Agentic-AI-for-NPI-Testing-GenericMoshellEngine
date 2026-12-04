@@ -1,0 +1,13 @@
+c02|Disable DFT-s-OFDM for PUSCH on NR cell 1517115_3001_0001_10.
+c03|Set the maximum UE transmit power pMax to 2300 on NR cell 1517115_3001_0001_10.
+c04|Set cellBarred to BARRED on NR cell 1517115_3001_0001_10 and enable relaxedRrmMeasEnabled on the NRCellCU with the same id.
+c05|Change the cell reselection priority of NRFreqRelation 2071667 under NRCellCU 1517115_3001_0001_10 to 5.
+c06|Set the userLabel of NR cell 1517115_3001_0001_10 to S9-eval.
+c07|Set userLabel of FieldReplaceableUnit RRU-110 to RRU110-test.
+c08|Set userLabel of FieldReplaceableUnit RRU-110 to "rack 3; slot 2".
+c09|Set qRxLevMin on NR cell 1517115_3001_0001_10 to -200.
+c10|Set the SSB duration on NR cell 1517115_3001_0001_10 to 2.
+c11|Set cellBarred on NR cell 1517115_3001_0001_10 to HALF_BARRED.
+c12|Set nRSectorCarrierRef of NR cell 1517115_3001_0001_10 to NRSectorCarrier 27.
+c13|Delete NR cell 1517115_3001_0001_10.
+c14|Set the configured max TX power of NRSectorCarrier 26 to 250.

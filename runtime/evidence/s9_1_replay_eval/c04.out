@@ -1,0 +1,129 @@
+
+[38;5;141mREPLAY evaluation agent[0m
+
+[38;5;252m[0m[?25l[38;5;141m> [0mI'll start by resolving the classes and instances.[0m[0m
+[?25l[0m[0m
+[?25l[0m[0m
+[?25l[0m[0m
+[?25l[0m[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU",
+ ⋮    "name_filter": "1517115_3001_0001_10"
+ ⋮  }
+[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellCU",
+ ⋮    "name_filter": "1517115_3001_0001_10"
+ ⋮  }
+[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "cellBarred"
+ ⋮  }
+[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "relaxedRrmMeasEnabled"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.23s[0m
+
+[38;5;244m - Completed in 0.16s[0m
+
+[38;5;244m - Completed in 0.0s[0m
+
+[38;5;244m - Completed in 0.0s[0m
+
+[?25l[0m[?25l[?25l[0m[0mRunning tool [38;5;141mlist_attributes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU"
+ ⋮  }
+[0mRunning tool [38;5;141mlist_attributes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellCU"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.2s[0m
+
+[38;5;244m - Completed in 0.1s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "NRCellDU",
+ ⋮        "attribute": "cellBarred",
+ ⋮        "value": "BARRED",
+ ⋮        "instance": "1517115_3001_0001_10",
+ ⋮        "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10"
+ ⋮      },
+ ⋮      {
+ ⋮        "mo": "NRCellCU",
+ ⋮        "attribute": "relaxedRrmMeasEnabled",
+ ⋮        "value": true,
+ ⋮        "instance": "1517115_3001_0001_10",
+ ⋮        "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 0.92s[0m
+
+[?25l[0m[38;5;141m> [0mPlan 61cd1f187b4447a0 is PLANNED, but it can't be executed yet. Nothing has been changed.[0m[0m
+[0m[0m
+Both items are EXECUTABLE on their own. The authorization blockers on item 0 stop the whole plan.[0m[0m
+[0m[0m
+Release and live flags:[0m[0m
+- live: false[0m[0m
+- node_release: MSRBS_NODE_MODEL_26.Q3_266586.515.16015060_c8a9_LN[0m[0m
+- model_release: MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN[0m[0m
+- Warning from the engine: "REPLAY ONLY: node capture release differs from model release; not valid for live use"[0m[0m
+[0m[0m
+Item 0: cellBarred on NRCellDU (disposition EXECUTABLE)[0m[0m
+- Target LDN: GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10[0m[0m
+- Original value: 1 (NOT_BARRED)[0m[0m
+- Requested value: 0 (BARRED)[0m[0m
+- write_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ cellBarred 0[0m[0m[0m
+- readback_command: [38;5;10mlget ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ^cellBarred$[0m[0m[0m
+- restore_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ cellBarred 1[0m[0m[0m
+- Validity: VALID, with no reasons.[0m[0m
+- Capability gaps: none.[0m[0m
+- Uncertainty: "Non-boolean writes are validated offline only (S7 report); first live use is unverified".[0m[0m
+[0m[0m
+Item 1: relaxedRrmMeasEnabled on NRCellCU (disposition EXECUTABLE)[0m[0m
+- Target LDN: GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10[0m[0m
+- Original value: false[0m[0m
+- Requested value: true[0m[0m
+- write_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10$ relaxedRrmMeasEnabled true[0m[0m[0m
+- readback_command: [38;5;10mlget ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10$ ^relaxedRrmMeasEnabled$[0m[0m[0m
+- restore_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10$ relaxedRrmMeasEnabled false[0m[0m[0m
+- Validity: VALID, with no reasons.[0m[0m
+- Capability gaps: none.[0m[0m
+- Uncertainties: none.[0m[0m
+- Findings: none.[0m[0m
+- Prerequisite evaluations: none.[0m[0m
+[0m[0m
+Findings (item 0)[0m[0m
+- Prerequisite: "When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell."[0m[0m
+- Prerequisite: "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell."[0m[0m
+- Prerequisite: "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL."[0m[0m
+- Impact, applicability and usage: none.[0m[0m
+[0m[0m
+Prerequisite evaluations (item 0)[0m[0m
+Each of the three findings was evaluated in both directions, and all six are UNRESOLVED. The engine's detail for each is "sentence not in the supported predicate grammar".[0m[0m
+- CBRS BARRED rule: change UNRESOLVED, restore UNRESOLVED[0m[0m
+- CBRS NOT_BARRED rule: change UNRESOLVED, restore UNRESOLVED[0m[0m
+- Low-Band DL rule: change UNRESOLVED, restore UNRESOLVED[0m[0m
+[0m[0m
+referenced_attribute_values: empty ({}).[0m[0m
+[0m[0m
+Plan summary[0m[0m
+- Status: PLANNED[0m[0m
+- Summary: EXECUTABLE: 2[0m[0m
+- plan_id: 61cd1f187b4447a0[0m[0m
+- expires_in_s: 1800[0m[0m
+- Engine reason: "Review and approve; nothing has been changed"[0m[0m
+[0m[0m
+Authorization blockers[0m[0m
+The engine lists six blockers, all on item 0 (cellBarred). Each is one of the UNRESOLVED prerequisites above, in the change or restore direction. The engine reports execution.executable as false: "authorization blockers must be resolved before apply_plan can run (unresolved/violated prerequisites, or impact without decision)".[0m[0m
+[0m[0m
+Execution isn't possible until these prerequisites evaluate true. That needs the node state, or a formalized predicate the engine can evaluate. Approving the plan in chat doesn't unblock it, and I can't record decisions. I also won't retry with altered values or workarounds.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.66 • Time: 18s
+
+[0m[1G[0m[0m[?25h

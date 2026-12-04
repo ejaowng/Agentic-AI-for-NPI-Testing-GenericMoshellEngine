@@ -1,0 +1,14 @@
+test_enum (test_knowledge.Tests.test_enum) ... ok
+test_flags (test_knowledge.Tests.test_flags) ... ok
+test_provenance (test_knowledge.Tests.test_provenance) ... ok
+test_readonly (test_knowledge.Tests.test_readonly) ... ok
+test_relation (test_knowledge.Tests.test_relation) ... ok
+test_search (test_knowledge.Tests.test_search) ... ok
+test_summary (test_knowledge.Tests.test_summary) ... ok
+test_unknown (test_knowledge.Tests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.103s
+
+OK
+Deterministic rebuild: identical

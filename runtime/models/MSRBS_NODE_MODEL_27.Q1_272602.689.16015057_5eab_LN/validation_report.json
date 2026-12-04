@@ -1,0 +1,92 @@
+{
+  "release": "MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN",
+  "counts": {
+    "attributes": 7499,
+    "actions": 190,
+    "structs": 1216,
+    "enums": 828,
+    "derived_types": 3787,
+    "range": 5045
+  },
+  "unique_classes": 862,
+  "unique_attributes": 7499,
+  "unique_actions": 190,
+  "unique_enums": 828,
+  "unique_structs": 279,
+  "unique_derived_types": 3787,
+  "containment_edges": 874,
+  "relationship_rows": 0,
+  "ldn_paths": 874,
+  "unmatched_constraints": 0,
+  "issues": [],
+  "attribute_constraint_coverage": {
+    "range": 4156
+  },
+  "summary_member_gaps": [
+    {
+      "class": "GNBCUCP.BlockedGNodeB",
+      "members": [
+        ""
+      ]
+    },
+    {
+      "class": "GNBCUCP.NRFreqRelationTemplate",
+      "members": [
+        ""
+      ]
+    },
+    {
+      "class": "GNBCUCP.Nccm",
+      "members": [
+        ""
+      ]
+    },
+    {
+      "class": "GNBCUCP.NccmUeCfg",
+      "members": [
+        ""
+      ]
+    },
+    {
+      "class": "ReqAntennaSystem.TmfConfiguration",
+      "members": [
+        ""
+      ]
+    },
+    {
+      "class": "ReqCcLink.CcLink",
+      "members": [
+        ""
+      ]
+    },
+    {
+      "class": "ReqExtOamAgent.ExtOamAgent",
+      "members": [
+        ""
+      ]
+    },
+    {
+      "class": "ReqOpmUnit.OpmUnit",
+      "members": [
+        ""
+      ]
+    },
+    {
+      "class": "ReqThirdPartyRiPort.ThirdPartyRiPort",
+      "members": [
+        ""
+      ]
+    }
+  ],
+  "unresolved_containment_classes": [],
+  "unresolved_reference_classes": [],
+  "flag_mismatches": 0,
+  "unresolved_enum_types": [],
+  "source_encoding": "cp1252 with replacement; original source hashes retained",
+  "replacement_characters": {
+    "detail": 0,
+    "constraints": 0,
+    "tree": 0,
+    "summary": 0
+  }
+}

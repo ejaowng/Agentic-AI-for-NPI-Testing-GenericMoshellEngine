@@ -1,0 +1,58 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+ "node_root": "ManagedElement=1517115_CGNB_PLDL15",
+ "created": 1796409160,
+ "expires": 1796410960,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "NRCellDU",
+    "attribute": "userLabel",
+    "value": "S9-eval",
+    "instance": "1517115_3001_0001_10",
+    "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10"
+   },
+   "class": "GNBDU.NRCellDU",
+   "ldn": "GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10",
+   "attribute": "userLabel",
+   "type": "derivedRef:GNBDU.UserLabel",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "1517115_3001_0001_10;n77_MC;DL14",
+    "value": "1517115_3001_0001_10;n77_MC;DL14"
+   },
+   "requested": {
+    "value": "S9-eval",
+    "enum_label": null
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ userLabel S9-eval",
+   "readback_command": "lget ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ^userLabel$",
+   "restore_command": null,
+   "findings": [],
+   "prerequisites": {
+    "referenced_attribute_values": {},
+    "evaluations": [],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": false,
+    "gaps": [
+     "No restore command generated for original value '1517115_3001_0001_10;n77_MC;DL14': String not serializable as a single safe Moshell token (allowed: [A-Za-z0-9_.:/@+-], 1..128 chars; no quoting/escaping is generated)"
+    ]
+   },
+   "uncertainties": [
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "PLAN_ONLY"
+  }
+ ],
+ "plan_id": "461d68e64ba0b77c",
+ "state": {
+  "status": "PARTIAL"
+ }
+}

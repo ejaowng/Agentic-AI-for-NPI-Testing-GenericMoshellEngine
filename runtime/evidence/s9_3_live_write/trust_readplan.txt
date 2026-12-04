@@ -1,0 +1,1 @@
+--trust-tools=@telecom_engine/find_mo,@telecom_engine/describe_mo,@telecom_engine/list_attributes,@telecom_engine/list_children,@telecom_engine/get_attribute,@telecom_engine/get_relations,@telecom_engine/search_mo,@telecom_engine/discover_instances,@telecom_engine/read_attributes,@telecom_engine/plan_changes

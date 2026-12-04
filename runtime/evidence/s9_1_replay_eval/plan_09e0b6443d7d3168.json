@@ -1,0 +1,182 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+ "node_root": "ManagedElement=1517115_CGNB_PLDL15",
+ "created": 1796409145,
+ "expires": 1796410945,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "NRFreqRelation",
+    "attribute": "cellReselectionPriority",
+    "value": 5,
+    "instance": "2071667",
+    "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10,NRFreqRelation=2071667"
+   },
+   "class": "GNBCUCP.NRFreqRelation",
+   "ldn": "GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10,NRFreqRelation=2071667",
+   "attribute": "cellReselectionPriority",
+   "type": "derivedRef:GNBCUCP.GNBCUCP_NRFreqRelation_cellReselectionPriority",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "7",
+    "value": 7
+   },
+   "requested": {
+    "value": 5,
+    "enum_label": null
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10,NRFreqRelation=2071667$ cellReselectionPriority 5",
+   "readback_command": "lget ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10,NRFreqRelation=2071667$ ^cellReselectionPriority$",
+   "restore_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10,NRFreqRelation=2071667$ cellReselectionPriority 7",
+   "findings": [
+    {
+     "id": "2e7cceebba871776",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "Must be unique between NRFreqRelation instances and EUtranFreqRelation instances under same NRCellCU instance.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 7347
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": [
+       "NRFreqRelation",
+       "EUtranFreqRelation",
+       "NRCellCU"
+      ]
+     },
+     "predicate": null
+    },
+    {
+     "id": "5da7218364ce8505",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "If NRCellCU::transmitSib2 is true at least one intra-frequency NRFreqRelation instance under NRCellCU instance must have value different than -1.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 7347
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": [
+       "NRCellCU",
+       "NRFreqRelation"
+      ]
+     },
+     "predicate": null
+    },
+    {
+     "id": "218eb124b4bd8c9e",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "If NRCellCU::transmitSib4 is true at least one inter-frequency NRFreqRelation instance under NRCellCU instance must have value different than -1.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 7347
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": [
+       "NRCellCU",
+       "NRFreqRelation"
+      ]
+     },
+     "predicate": null
+    }
+   ],
+   "prerequisites": {
+    "referenced_attribute_values": {},
+    "evaluations": [
+     {
+      "finding_id": "2e7cceebba871776",
+      "category": "prerequisite",
+      "text": "Must be unique between NRFreqRelation instances and EUtranFreqRelation instances under same NRCellCU instance.",
+      "owner": "cellReselectionPriority",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "2e7cceebba871776",
+      "category": "prerequisite",
+      "text": "Must be unique between NRFreqRelation instances and EUtranFreqRelation instances under same NRCellCU instance.",
+      "owner": "cellReselectionPriority",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "5da7218364ce8505",
+      "category": "prerequisite",
+      "text": "If NRCellCU::transmitSib2 is true at least one intra-frequency NRFreqRelation instance under NRCellCU instance must have value different than -1.",
+      "owner": "cellReselectionPriority",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "5da7218364ce8505",
+      "category": "prerequisite",
+      "text": "If NRCellCU::transmitSib2 is true at least one intra-frequency NRFreqRelation instance under NRCellCU instance must have value different than -1.",
+      "owner": "cellReselectionPriority",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "218eb124b4bd8c9e",
+      "category": "prerequisite",
+      "text": "If NRCellCU::transmitSib4 is true at least one inter-frequency NRFreqRelation instance under NRCellCU instance must have value different than -1.",
+      "owner": "cellReselectionPriority",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "218eb124b4bd8c9e",
+      "category": "prerequisite",
+      "text": "If NRCellCU::transmitSib4 is true at least one inter-frequency NRFreqRelation instance under NRCellCU instance must have value different than -1.",
+      "owner": "cellReselectionPriority",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     }
+    ],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": true,
+    "gaps": []
+   },
+   "uncertainties": [
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "EXECUTABLE"
+  }
+ ],
+ "plan_id": "09e0b6443d7d3168",
+ "state": {
+  "status": "PLANNED"
+ }
+}

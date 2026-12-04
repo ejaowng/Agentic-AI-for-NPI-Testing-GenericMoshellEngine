@@ -1,0 +1,349 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+ "node_root": "ManagedElement=1517115_CGNB_PLDL15",
+ "created": 1796409283,
+ "expires": 1796411083,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "NRCellDU",
+    "attribute": "nRSectorCarrierRef",
+    "value": "GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=27",
+    "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10",
+    "instance": "1517115_3001_0001_10"
+   },
+   "class": "GNBDU.NRCellDU",
+   "ldn": "GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10",
+   "attribute": "nRSectorCarrierRef",
+   "type": "sequence:moRef-GNBDU.NRSectorCarrier",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "[1] =",
+    "value": "[1] =",
+    "items": [
+     "nRSectorCarrierRef = GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26"
+    ]
+   },
+   "requested": {
+    "value": "GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=27",
+    "enum_label": null
+   },
+   "action": "UNDETERMINED",
+   "write_command": null,
+   "readback_command": null,
+   "restore_command": null,
+   "findings": [
+    {
+     "id": "72f9422c6fb64695",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "Must be unique if configured, that is, two cells cannot reserve same NRSectorCarrier instance.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20664
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": [
+       "NRSectorCarrier"
+      ]
+     },
+     "predicate": null
+    },
+    {
+     "id": "5e2004ffa0d0d4a9",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "Configuring more than one NRSectorCarrier instance is only applicable to Low-Band FDD and Mid-Band TDD non-AAS cell, and all NRSectorCarrier instances referenced by this attribute must fulfill following conditions: - arfcnDL, arfcnUL, bSChannelBwDL, bSChannelBwUL, configuredMaxTxPower, txDirection, noOfTxAntennas, noOfRxAntennas and cbrsEnabled must have same value. - txPowerRatio must be 100. - sectorEquipmentFunctionRef must be unique. - maxAllowedEirpPsd must be -1. - essScPairId must be empty. - ueAssistedPrecodingOptEnabled must be false. - noOfTxAntennas and noOfRxAntennas must be non-zero.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20664
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": [
+       "NRSectorCarrier"
+      ]
+     },
+     "predicate": null
+    },
+    {
+     "id": "c825679298990a18",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "NRCellDU instance that references more than one NRSectorCarrier instance must fulfill following condition: - srDetectHighEnabled must be false.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20664
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": [
+       "NRCellDU",
+       "NRSectorCarrier"
+      ]
+     },
+     "predicate": null
+    },
+    {
+     "id": "c04f51da9ff9b702",
+     "kind": "effect_timing",
+     "category": "usage",
+     "text": "Next cell unlock",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20664
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": []
+     }
+    },
+    {
+     "id": "cee8d7cfd4213d6b",
+     "kind": "precondition",
+     "category": "prerequisite",
+     "text": "Value can only be changed if administrativeState is LOCKED.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20664
+     },
+     "mentions": {
+      "attributes": [
+       "administrativeState"
+      ],
+      "classes": []
+     },
+     "predicate": {
+      "form": "requires",
+      "when_after": null,
+      "cond": [
+       {
+        "ref": "administrativeState",
+        "op": "is",
+        "lit": "LOCKED",
+        "ref2": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "14a1b86b02eaa1d3",
+     "kind": "precondition",
+     "category": "prerequisite",
+     "text": "Value can only be changed if administrativeStates of all NRSectorCarrier instances are LOCKED, when number of NRSectorCarrier instances is greater than 1.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20664
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": [
+       "NRSectorCarrier"
+      ]
+     },
+     "predicate": null
+    },
+    {
+     "id": "d509de60bd3dc41a",
+     "kind": "reference",
+     "category": "usage",
+     "text": "References to instances of NRSectorCarrier MO.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20664
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": [
+       "NRSectorCarrier"
+      ]
+     }
+    },
+    {
+     "id": "3f66005e1c9a6afd",
+     "kind": "reference",
+     "category": "usage",
+     "text": "If empty, no SectorCarrier instance is used in this cell.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20664
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": [
+       "SectorCarrier"
+      ]
+     }
+    }
+   ],
+   "prerequisites": {
+    "referenced_attribute_values": {
+     "administrativeState": "1 (UNLOCKED)"
+    },
+    "evaluations": [
+     {
+      "finding_id": "72f9422c6fb64695",
+      "category": "prerequisite",
+      "text": "Must be unique if configured, that is, two cells cannot reserve same NRSectorCarrier instance.",
+      "owner": "nRSectorCarrierRef",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "72f9422c6fb64695",
+      "category": "prerequisite",
+      "text": "Must be unique if configured, that is, two cells cannot reserve same NRSectorCarrier instance.",
+      "owner": "nRSectorCarrierRef",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "5e2004ffa0d0d4a9",
+      "category": "prerequisite",
+      "text": "Configuring more than one NRSectorCarrier instance is only applicable to Low-Band FDD and Mid-Band TDD non-AAS cell, and all NRSectorCarrier instances referenced by this attribute must fulfill following conditions: - arfcnDL, arfcnUL, bSChannelBwDL, bSChannelBwUL, configuredMaxTxPower, txDirection, ",
+      "owner": "nRSectorCarrierRef",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "5e2004ffa0d0d4a9",
+      "category": "prerequisite",
+      "text": "Configuring more than one NRSectorCarrier instance is only applicable to Low-Band FDD and Mid-Band TDD non-AAS cell, and all NRSectorCarrier instances referenced by this attribute must fulfill following conditions: - arfcnDL, arfcnUL, bSChannelBwDL, bSChannelBwUL, configuredMaxTxPower, txDirection, ",
+      "owner": "nRSectorCarrierRef",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "c825679298990a18",
+      "category": "prerequisite",
+      "text": "NRCellDU instance that references more than one NRSectorCarrier instance must fulfill following condition: - srDetectHighEnabled must be false.",
+      "owner": "nRSectorCarrierRef",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "c825679298990a18",
+      "category": "prerequisite",
+      "text": "NRCellDU instance that references more than one NRSectorCarrier instance must fulfill following condition: - srDetectHighEnabled must be false.",
+      "owner": "nRSectorCarrierRef",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "cee8d7cfd4213d6b",
+      "category": "prerequisite",
+      "text": "Value can only be changed if administrativeState is LOCKED.",
+      "owner": "nRSectorCarrierRef",
+      "how": "model text",
+      "predicate": {
+       "form": "requires",
+       "when_after": null,
+       "cond": [
+        {
+         "ref": "administrativeState",
+         "op": "is",
+         "lit": "LOCKED",
+         "ref2": null
+        }
+       ]
+      },
+      "direction": "change",
+      "status": "VIOLATED",
+      "detail": "condition false"
+     },
+     {
+      "finding_id": "cee8d7cfd4213d6b",
+      "category": "prerequisite",
+      "text": "Value can only be changed if administrativeState is LOCKED.",
+      "owner": "nRSectorCarrierRef",
+      "how": "model text",
+      "predicate": {
+       "form": "requires",
+       "when_after": null,
+       "cond": [
+        {
+         "ref": "administrativeState",
+         "op": "is",
+         "lit": "LOCKED",
+         "ref2": null
+        }
+       ]
+      },
+      "direction": "restore",
+      "status": "VIOLATED",
+      "detail": "condition false"
+     },
+     {
+      "finding_id": "14a1b86b02eaa1d3",
+      "category": "prerequisite",
+      "text": "Value can only be changed if administrativeStates of all NRSectorCarrier instances are LOCKED, when number of NRSectorCarrier instances is greater than 1.",
+      "owner": "nRSectorCarrierRef",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "14a1b86b02eaa1d3",
+      "category": "prerequisite",
+      "text": "Value can only be changed if administrativeStates of all NRSectorCarrier instances are LOCKED, when number of NRSectorCarrier instances is greater than 1.",
+      "owner": "nRSectorCarrierRef",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     }
+    ],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": false,
+    "gaps": [
+     "M2 cannot validate/normalize this request: Unsupported complex type: sequence:moRef-GNBDU.NRSectorCarrier"
+    ]
+   },
+   "uncertainties": [
+    "Current and requested values are not comparable for this type",
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "PLAN_ONLY"
+  }
+ ],
+ "plan_id": "4bf718ae0c6b60cb",
+ "state": {
+  "status": "PARTIAL"
+ }
+}

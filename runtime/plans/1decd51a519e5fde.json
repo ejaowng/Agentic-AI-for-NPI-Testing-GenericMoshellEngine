@@ -1,0 +1,75 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN",
+ "node_root": "ManagedElement=1687302_CGNB_PLGNR02",
+ "created": 1796403081,
+ "expires": 1796404881,
+ "items": [
+  {
+   "index": 0,
+   "class": "GNBDU.NRCellDU",
+   "ldn": "GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_11",
+   "attribute": "limitUlQualMonSinrMaxFilterEnabled",
+   "type": "boolean",
+   "original": {
+    "raw": "true",
+    "value": true
+   },
+   "requested": {
+    "value": false,
+    "enum_label": null
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_11$ limitUlQualMonSinrMaxFilterEnabled false",
+   "readback_command": "lget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_11$ ^limitUlQualMonSinrMaxFilterEnabled$",
+   "restore_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_11$ limitUlQualMonSinrMaxFilterEnabled true",
+   "prerequisites": {
+    "documented_notes": [],
+    "reviewed_rule_source": null,
+    "target_administrativeState": "0 (LOCKED)",
+    "assessment": "no documented prerequisites found (automatic, not proof); needs explicit user approval"
+   }
+  },
+  {
+   "index": 1,
+   "class": "GNBCUCP.NRCellCU",
+   "ldn": "GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_11",
+   "attribute": "relaxedRrmMeasEnabled",
+   "type": "boolean",
+   "original": {
+    "raw": "false",
+    "value": false
+   },
+   "requested": {
+    "value": true,
+    "enum_label": null
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_11$ relaxedRrmMeasEnabled true",
+   "readback_command": "lget ^ManagedElement=1687302_CGNB_PLGNR02,GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_11$ ^relaxedRrmMeasEnabled$",
+   "restore_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_11$ relaxedRrmMeasEnabled false",
+   "prerequisites": {
+    "documented_notes": [],
+    "reviewed_rule_source": null,
+    "target_administrativeState": null,
+    "assessment": "no documented prerequisites found (automatic, not proof); needs explicit user approval"
+   }
+  }
+ ],
+ "plan_id": "1decd51a519e5fde",
+ "state": {
+  "status": "RESTORED",
+  "restored": 1796403409,
+  "recovery": [
+   {
+    "ldn": "GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_11",
+    "attribute": "relaxedRrmMeasEnabled",
+    "restored": true
+   },
+   {
+    "ldn": "GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_11",
+    "attribute": "limitUlQualMonSinrMaxFilterEnabled",
+    "restored": true
+   }
+  ]
+ }
+}

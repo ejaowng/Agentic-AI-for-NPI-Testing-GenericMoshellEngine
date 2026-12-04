@@ -1,0 +1,60 @@
+
+[38;5;141mTelecom Engine agent ready (LIVE, read-only). Describe what you want to read from the node.[0m
+
+[38;5;252m[0m[?25l[38;5;141m> [0mI'll start by resolving the NR cell class and finding the instance.[0m[0m
+[?25l[0m[0m
+[?25l[0m[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "NRCellDU"
+ ⋮  }
+[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU",
+ ⋮    "name_filter": "1687302_3001_0001_10"
+ ⋮  }
+[0m[38;5;244m - Completed in 5.171s[0m
+
+[38;5;244m - Completed in 5.910s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "GNBDU.NRCellDU",
+ ⋮        "attribute": "userLabel",
+ ⋮        "value": "S92-test",
+ ⋮        "instance": "1687302_3001_0001_10",
+ ⋮        "ldn": "ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 5.893s[0m
+
+[?25l[0m[38;5;141m> [0mThe plan came back PARTIAL, so it can't be executed. I haven't applied anything.[0m[0m
+[0m[0m
+Plan ID: 1d2a40bde9879f6e (expires in 1800 s)[0m[0m
+Status: PARTIAL. Summary: PLAN_ONLY = 1.[0m[0m
+Node: ManagedElement=1687302_CGNB_PLGNR02[0m[0m
+Release: MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN. The model release is the same, and the model was reused. The run was live.[0m[0m
+[0m[0m
+Item 0[0m[0m
+- Disposition: PLAN_ONLY[0m[0m
+- Target LDN: GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10[0m[0m
+- Class and attribute: GNBDU.NRCellDU, userLabel (type derivedRef:GNBDU.UserLabel)[0m[0m
+- Validity: VALID, with no reasons listed[0m[0m
+- Original value: 1687302_3001_0001_10;n77_MC;GNR02[0m[0m
+- Requested value: S92-test[0m[0m
+- write_command: lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ userLabel S92-test[0m[0m
+- readback_command: lget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ ^userLabel$[0m[0m
+- restore_command: none was generated.[0m[0m
+- Capability gap: the original value '1687302_3001_0001_10;n77_MC;GNR02' is not a single safe Moshell token. The allowed characters are [A-Za-z0-9_.:/@+-], 1 to 128 characters. The original contains semicolons, and the engine generates no quoting or escaping. This is why there is no restore command.[0m[0m
+- Uncertainties: non-boolean writes are validated offline only (S7 report), so the first live use is unverified.[0m[0m
+- Findings: none in any category (impact, prerequisite, applicability, usage).[0m[0m
+- Prerequisite evaluations: none, for either the change or the restore direction. referenced_attribute_values is empty.[0m[0m
+- authorization_blockers: none. The plan is still not executable because it is partial: "Partial plan: derived results are preserved; it can never be executed."[0m[0m
+[0m[0m
+The only problem is that the current userLabel can't be restored automatically. The engine won't execute a change it can't reverse. I won't retry with altered values or workarounds. If you still want this change, it would have to be made outside this engine's automated flow.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.22 • Time: 28s
+
+[0m[1G[0m[0m[?25h

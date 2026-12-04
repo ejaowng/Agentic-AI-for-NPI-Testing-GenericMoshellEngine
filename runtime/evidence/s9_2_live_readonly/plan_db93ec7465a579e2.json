@@ -1,0 +1,56 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN",
+ "node_root": "ManagedElement=1687302_CGNB_PLGNR02",
+ "created": 1796409951,
+ "expires": 1796411751,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "NRCellDU",
+    "attribute": "ailgDlPrbLoadLevel",
+    "value": 3,
+    "instance": "1687302_3001_0002_10",
+    "ldn": "ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0002_10"
+   },
+   "class": "GNBDU.NRCellDU",
+   "ldn": "GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0002_10",
+   "attribute": "ailgDlPrbLoadLevel",
+   "type": "derivedRef:GNBDU.GNBDU_NRCellDU_ailgDlPrbLoadLevel",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "0",
+    "value": 0
+   },
+   "requested": {
+    "value": 3,
+    "enum_label": null
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0002_10$ ailgDlPrbLoadLevel 3",
+   "readback_command": "lget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0002_10$ ^ailgDlPrbLoadLevel$",
+   "restore_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0002_10$ ailgDlPrbLoadLevel 0",
+   "findings": [],
+   "prerequisites": {
+    "referenced_attribute_values": {},
+    "evaluations": [],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": true,
+    "gaps": []
+   },
+   "uncertainties": [
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "EXECUTABLE"
+  }
+ ],
+ "plan_id": "db93ec7465a579e2",
+ "state": {
+  "status": "PLANNED"
+ }
+}

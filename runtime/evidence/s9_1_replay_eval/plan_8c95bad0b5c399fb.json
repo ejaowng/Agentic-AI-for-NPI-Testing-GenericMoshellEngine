@@ -1,0 +1,405 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+ "node_root": "ManagedElement=1517115_CGNB_PLDL15",
+ "created": 1796409390,
+ "expires": 1796411190,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "NRCellDU",
+    "attribute": "administrativeState",
+    "value": "LOCKED",
+    "instance": "1517115_3001_0001_10",
+    "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10"
+   },
+   "class": "GNBDU.NRCellDU",
+   "ldn": "GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10",
+   "attribute": "administrativeState",
+   "type": "enumRef:GNBDU.AdmState",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "1 (UNLOCKED)",
+    "value": 1
+   },
+   "requested": {
+    "value": 0,
+    "enum_label": "LOCKED"
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ administrativeState 0",
+   "readback_command": "lget ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ^administrativeState$",
+   "restore_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ administrativeState 1",
+   "findings": [
+    {
+     "id": "5abad835f4751e91",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "Attribute nRSectorCarrierRef must be set for administrativeState to change to UNLOCKED.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 19779
+     },
+     "mentions": {
+      "attributes": [
+       "nRSectorCarrierRef"
+      ],
+      "classes": []
+     },
+     "predicate": {
+      "form": "requires",
+      "when_after": "UNLOCKED",
+      "cond": [
+       {
+        "ref": "nRSectorCarrierRef",
+        "op": "is_not",
+        "lit": "empty",
+        "ref2": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "20c407f45fa9a971",
+     "kind": "disturbance",
+     "category": "impact",
+     "text": "Changing this attribute to LOCKED causes loss of traffic.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 19779
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": []
+     }
+    },
+    {
+     "id": "f7849aff487a760d",
+     "kind": "reference",
+     "category": "usage",
+     "text": "Set to LOCKED when all UEs have left the cell or timer maxOffloadDurationShutDown expires.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 19779
+     },
+     "mentions": {
+      "attributes": [
+       "maxOffloadDurationShutDown"
+      ],
+      "classes": []
+     }
+    }
+   ],
+   "prerequisites": {
+    "referenced_attribute_values": {
+     "nRSectorCarrierRef": "[1] = nRSectorCarrierRef = GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26",
+     "maxOffloadDurationShutDown": "90"
+    },
+    "evaluations": [
+     {
+      "finding_id": "5abad835f4751e91",
+      "category": "prerequisite",
+      "text": "Attribute nRSectorCarrierRef must be set for administrativeState to change to UNLOCKED.",
+      "owner": "administrativeState",
+      "how": "model text",
+      "predicate": {
+       "form": "requires",
+       "when_after": "UNLOCKED",
+       "cond": [
+        {
+         "ref": "nRSectorCarrierRef",
+         "op": "is_not",
+         "lit": "empty",
+         "ref2": null
+        }
+       ]
+      },
+      "direction": "change",
+      "status": "NOT_APPLICABLE",
+      "detail": "only for change to UNLOCKED"
+     },
+     {
+      "finding_id": "5abad835f4751e91",
+      "category": "prerequisite",
+      "text": "Attribute nRSectorCarrierRef must be set for administrativeState to change to UNLOCKED.",
+      "owner": "administrativeState",
+      "how": "model text",
+      "predicate": {
+       "form": "requires",
+       "when_after": "UNLOCKED",
+       "cond": [
+        {
+         "ref": "nRSectorCarrierRef",
+         "op": "is_not",
+         "lit": "empty",
+         "ref2": null
+        }
+       ]
+      },
+      "direction": "restore",
+      "status": "SATISFIED",
+      "detail": "condition true"
+     }
+    ],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": true,
+    "gaps": []
+   },
+   "uncertainties": [
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "EXECUTABLE"
+  },
+  {
+   "index": 1,
+   "request": {
+    "mo": "NRCellDU",
+    "attribute": "ssbDuration",
+    "value": 2,
+    "instance": "1517115_3001_0001_10",
+    "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10"
+   },
+   "class": "GNBDU.NRCellDU",
+   "ldn": "GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10",
+   "attribute": "ssbDuration",
+   "type": "derivedRef:GNBDU.GNBDU_NRCellDU_ssbDuration",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "1",
+    "value": 1
+   },
+   "requested": {
+    "value": 2,
+    "enum_label": null
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ssbDuration 2",
+   "readback_command": "lget ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ^ssbDuration$",
+   "restore_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ssbDuration 1",
+   "findings": [
+    {
+     "id": "65c7b9ebf42927c9",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "Must be 1 for ESS Low-Band cells, if ssbOffset is 1.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 22102
+     },
+     "mentions": {
+      "attributes": [
+       "ssbOffset"
+      ],
+      "classes": []
+     },
+     "predicate": null
+    },
+    {
+     "id": "30175091f341cfaa",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "For High-Band cells, following apply: - Must be 3, 4, 5 or empty if CommonBeamforming::ssbBeams is SSB_BEAMS_12 under NRSectorCarrier instance referenced by nRSectorCarrierRef. - Must be 4, 5 or empty if CommonBeamforming::ssbBeams is SSB_BEAMS_24 under NRSectorCarrier instance referenced by nRSectorCarrierRef. - Must be empty if CommonBeamforming::ssbBeams is PRODUCT_DEFAULT under NRSectorCarrier instance referenced by nRSectorCarrierRef.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 22102
+     },
+     "mentions": {
+      "attributes": [
+       "nRSectorCarrierRef"
+      ],
+      "classes": [
+       "CommonBeamforming",
+       "NRSectorCarrier"
+      ]
+     },
+     "predicate": null
+    },
+    {
+     "id": "c04f51da9ff9b702",
+     "kind": "effect_timing",
+     "category": "usage",
+     "text": "Next cell unlock",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 22102
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": []
+     }
+    },
+    {
+     "id": "cee8d7cfd4213d6b",
+     "kind": "precondition",
+     "category": "prerequisite",
+     "text": "Value can only be changed if administrativeState is LOCKED.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 22102
+     },
+     "mentions": {
+      "attributes": [
+       "administrativeState"
+      ],
+      "classes": []
+     },
+     "predicate": {
+      "form": "requires",
+      "when_after": null,
+      "cond": [
+       {
+        "ref": "administrativeState",
+        "op": "is",
+        "lit": "LOCKED",
+        "ref2": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "e49136ad6b4a6065",
+     "kind": "reference",
+     "category": "usage",
+     "text": "If empty, system selects SSB duration, which is presented in ssbDurationAutoSelected.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 22102
+     },
+     "mentions": {
+      "attributes": [
+       "ssbDurationAutoSelected"
+      ],
+      "classes": []
+     }
+    }
+   ],
+   "prerequisites": {
+    "referenced_attribute_values": {
+     "administrativeState": "1 (UNLOCKED)",
+     "ssbOffset": "0",
+     "nRSectorCarrierRef": "[1] = nRSectorCarrierRef = GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26",
+     "ssbDurationAutoSelected": ""
+    },
+    "evaluations": [
+     {
+      "finding_id": "65c7b9ebf42927c9",
+      "category": "prerequisite",
+      "text": "Must be 1 for ESS Low-Band cells, if ssbOffset is 1.",
+      "owner": "ssbDuration",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "65c7b9ebf42927c9",
+      "category": "prerequisite",
+      "text": "Must be 1 for ESS Low-Band cells, if ssbOffset is 1.",
+      "owner": "ssbDuration",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "30175091f341cfaa",
+      "category": "prerequisite",
+      "text": "For High-Band cells, following apply: - Must be 3, 4, 5 or empty if CommonBeamforming::ssbBeams is SSB_BEAMS_12 under NRSectorCarrier instance referenced by nRSectorCarrierRef. - Must be 4, 5 or empty if CommonBeamforming::ssbBeams is SSB_BEAMS_24 under NRSectorCarrier instance referenced by nRSecto",
+      "owner": "ssbDuration",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "30175091f341cfaa",
+      "category": "prerequisite",
+      "text": "For High-Band cells, following apply: - Must be 3, 4, 5 or empty if CommonBeamforming::ssbBeams is SSB_BEAMS_12 under NRSectorCarrier instance referenced by nRSectorCarrierRef. - Must be 4, 5 or empty if CommonBeamforming::ssbBeams is SSB_BEAMS_24 under NRSectorCarrier instance referenced by nRSecto",
+      "owner": "ssbDuration",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar"
+     },
+     {
+      "finding_id": "cee8d7cfd4213d6b",
+      "category": "prerequisite",
+      "text": "Value can only be changed if administrativeState is LOCKED.",
+      "owner": "ssbDuration",
+      "how": "model text",
+      "predicate": {
+       "form": "requires",
+       "when_after": null,
+       "cond": [
+        {
+         "ref": "administrativeState",
+         "op": "is",
+         "lit": "LOCKED",
+         "ref2": null
+        }
+       ]
+      },
+      "direction": "change",
+      "status": "VIOLATED",
+      "detail": "condition false"
+     },
+     {
+      "finding_id": "cee8d7cfd4213d6b",
+      "category": "prerequisite",
+      "text": "Value can only be changed if administrativeState is LOCKED.",
+      "owner": "ssbDuration",
+      "how": "model text",
+      "predicate": {
+       "form": "requires",
+       "when_after": null,
+       "cond": [
+        {
+         "ref": "administrativeState",
+         "op": "is",
+         "lit": "LOCKED",
+         "ref2": null
+        }
+       ]
+      },
+      "direction": "restore",
+      "status": "VIOLATED",
+      "detail": "condition false"
+     }
+    ],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": true,
+    "gaps": []
+   },
+   "uncertainties": [
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "EXECUTABLE"
+  }
+ ],
+ "plan_id": "8c95bad0b5c399fb",
+ "state": {
+  "status": "PLANNED"
+ }
+}

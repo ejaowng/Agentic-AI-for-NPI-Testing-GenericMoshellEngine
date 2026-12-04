@@ -1,0 +1,54 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN",
+ "node_root": "ManagedElement=1517115_CGNB_PLDL15",
+ "created": 1796409373,
+ "expires": 1796411173,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "NRCellCU",
+    "attribute": "relaxedRrmMeasEnabled",
+    "value": true,
+    "instance": "1517115_3001_0001_10",
+    "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10"
+   },
+   "class": "GNBCUCP.NRCellCU",
+   "ldn": "GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10",
+   "attribute": "relaxedRrmMeasEnabled",
+   "type": "boolean",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "false",
+    "value": false
+   },
+   "requested": {
+    "value": true,
+    "enum_label": null
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10$ relaxedRrmMeasEnabled true",
+   "readback_command": "lget ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10$ ^relaxedRrmMeasEnabled$",
+   "restore_command": "lset ^ManagedElement=1517115_CGNB_PLDL15,GNBCUCPFunction=1,NRCellCU=1517115_3001_0001_10$ relaxedRrmMeasEnabled false",
+   "findings": [],
+   "prerequisites": {
+    "referenced_attribute_values": {},
+    "evaluations": [],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": true,
+    "gaps": []
+   },
+   "uncertainties": [],
+   "disposition": "EXECUTABLE"
+  }
+ ],
+ "plan_id": "50fa9a8c930f378c",
+ "state": {
+  "status": "PLANNED"
+ }
+}

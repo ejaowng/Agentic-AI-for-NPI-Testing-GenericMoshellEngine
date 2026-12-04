@@ -1,0 +1,88 @@
+
+[38;5;141mREPLAY evaluation agent[0m
+
+[38;5;252m[0m[?25l[?25l[?25l[0m[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "NRCellDU"
+ ⋮  }
+[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "DFT"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.6s[0m
+
+[38;5;244m - Completed in 0.1s[0m
+
+[?25l[0m[?25l[?25l[0m[0mRunning tool [38;5;141mlist_attributes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "GNBDU.NRCellDU"
+ ⋮  }
+[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "GNBDU.NRCellDU",
+ ⋮    "name_filter": "1517115_3001_0001_10"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.1s[0m
+
+[38;5;244m - Completed in 0.16s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "GNBDU.NRCellDU",
+ ⋮        "attribute": "dftSOfdmPuschEnabled",
+ ⋮        "value": false,
+ ⋮        "instance": "1517115_3001_0001_10",
+ ⋮        "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 0.71s[0m
+
+[?25l[0m[38;5;141m> [0mPlan 9ff039d9c9d78ea3 is built for this change, but it can't be executed yet. Nothing has been changed on the node.[0m[0m
+[0m[0m
+The change is to set dftSOfdmPuschEnabled to false on NRCellDU=1517115_3001_0001_10.[0m[0m
+[0m[0m
+Plan item 0 (disposition EXECUTABLE):[0m[0m
+- Target LDN: GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10, under ManagedElement=1517115_CGNB_PLDL15.[0m[0m
+- Attribute: dftSOfdmPuschEnabled (boolean).[0m[0m
+- Original value: true. Requested value: false.[0m[0m
+- write_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ dftSOfdmPuschEnabled false[0m[0m[0m
+- readback_command: [38;5;10mlget ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ^dftSOfdmPuschEnabled$[0m[0m[0m
+- restore_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ dftSOfdmPuschEnabled true[0m[0m[0m
+- Validity: VALID, with no reasons.[0m[0m
+- Capability gaps: none.[0m[0m
+- Uncertainties: none.[0m[0m
+[0m[0m
+Findings[0m[0m
+- Prerequisite: "In High-Band cells, value can be true only if maxUeSpeed is empty or UP_TO_10KMPH."[0m[0m
+- Prerequisite: "Must be true if ulDciWfSwitchFr1Enabled is true."[0m[0m
+- Prerequisite: "Value can only be changed if administrativeState is LOCKED."[0m[0m
+- Usage: "Next cell unlock" (effect timing).[0m[0m
+- Impact: none.[0m[0m
+- Applicability: none.[0m[0m
+[0m[0m
+Prerequisite evaluations (each was evaluated for both the change and restore directions)[0m[0m
+- High-Band / maxUeSpeed: UNRESOLVED in both directions. The sentence is not in the supported predicate grammar.[0m[0m
+- ulDciWfSwitchFr1Enabled: UNRESOLVED in both directions. The sentence is not in the supported predicate grammar.[0m[0m
+- administrativeState must be LOCKED: VIOLATED in both directions (condition false).[0m[0m
+[0m[0m
+Referenced attribute values[0m[0m
+- administrativeState: 1 (UNLOCKED)[0m[0m
+- maxUeSpeed: empty[0m[0m
+[0m[0m
+Plan status: PLANNED. Summary: 1 EXECUTABLE. The plan expires in 1800 s.[0m[0m
+[0m[0m
+Other details[0m[0m
+- The run is flagged REPLAY ONLY (live: false). The node release is MSRBS_NODE_MODEL_26.Q3_266586.515.16015060_c8a9_LN and the model release is MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN. The engine says this is not valid for live use.[0m[0m
+[0m[0m
+Authorization blockers: execution is not possible until they are resolved.[0m[0m
+- The administrativeState prerequisite is VIOLATED. The cell is UNLOCKED, and the model requires it to be LOCKED before this value can change.[0m[0m
+- Two prerequisites are UNRESOLVED. They need a formalized predicate that evaluates true, or node state that satisfies them.[0m[0m
+- Acknowledging this in chat does not unblock execution, and I can't record decisions.[0m[0m
+- I haven't retried with altered values or workarounds.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.50 • Time: 15s
+
+[0m[1G[0m[0m[?25h

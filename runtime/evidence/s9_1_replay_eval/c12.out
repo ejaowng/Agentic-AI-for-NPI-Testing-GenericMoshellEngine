@@ -1,0 +1,125 @@
+
+[38;5;141mREPLAY evaluation agent[0m
+
+[38;5;252m[0m[?25l[38;5;141m> [0mI'll start by resolving the class names and finding the instances.[0m[0m
+[?25l[0m[0m
+[?25l[0m[0m
+[?25l[0m[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU",
+ ⋮    "name_filter": "1517115_3001_0001_10"
+ ⋮  }
+[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRSectorCarrier"
+ ⋮  }
+[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "nRSectorCarrierRef"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.35s[0m
+
+[38;5;244m - Completed in 0.16s[0m
+
+[38;5;244m - Completed in 0.1s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mlist_attributes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.2s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mread_attributes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU",
+ ⋮    "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10",
+ ⋮    "attributes": [
+ ⋮      "nRSectorCarrierRef"
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 0.2s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "NRCellDU",
+ ⋮        "attribute": "nRSectorCarrierRef",
+ ⋮        "value": "GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=27",
+ ⋮        "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10",
+ ⋮        "instance": "1517115_3001_0001_10"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 0.65s[0m
+
+[?25l[0m[38;5;141m> [0mThe plan for nRSectorCarrierRef is PARTIAL and can never be executed. Every item is PLAN_ONLY, and the engine generated no write command.[0m[0m
+[0m[0m
+Context[0m[0m
+- The cell is [38;5;10mGNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10[0m. NRSectorCarrier 27 exists on the same GNBDUFunction.[0m[0m
+- The current value is [38;5;10mnRSectorCarrierRef = GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26[0m.[0m[0m
+- live: false. node_release is [38;5;10mMSRBS_NODE_MODEL_26.Q3_266586.515.16015060_c8a9_LN[0m. model_release is [38;5;10mMSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN[0m.[0m[0m
+- Engine warning: "REPLAY ONLY: node capture release differs from model release; not valid for live use".[0m[0m
+[0m[0m
+Item 0: PLAN_ONLY[0m[0m
+- Target LDN: [38;5;10mGNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10[0m[0m[0m
+- Attribute: nRSectorCarrierRef, type [38;5;10msequence:moRef-GNBDU.NRSectorCarrier[0m[0m[0m
+- Original value: [38;5;10mnRSectorCarrierRef = GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26[0m[0m[0m
+- Requested value: [38;5;10mGNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=27[0m[0m[0m
+- Action: UNDETERMINED[0m[0m
+- write_command, readback_command and restore_command: none generated (null).[0m[0m
+- Validity: VALID, with no reasons.[0m[0m
+- Capability gap: "M2 cannot validate/normalize this request: Unsupported complex type: sequence:moRef-GNBDU.NRSectorCarrier".[0m[0m
+- Uncertainties:[0m[0m
+  - "Current and requested values are not comparable for this type"[0m[0m
+  - "Non-boolean writes are validated offline only (S7 report); first live use is unverified"[0m[0m
+[0m[0m
+Findings[0m[0m
+- Prerequisite:[0m[0m
+  - Must be unique if configured, that is, two cells cannot reserve same NRSectorCarrier instance.[0m[0m
+  - Configuring more than one NRSectorCarrier instance is only applicable to Low-Band FDD and Mid-Band TDD non-AAS cell. All NRSectorCarrier instances referenced by this attribute must then meet these conditions:[0m[0m
+    - arfcnDL, arfcnUL, bSChannelBwDL, bSChannelBwUL, configuredMaxTxPower, txDirection, noOfTxAntennas, noOfRxAntennas and cbrsEnabled must have the same value.[0m[0m
+    - txPowerRatio must be 100.[0m[0m
+    - sectorEquipmentFunctionRef must be unique.[0m[0m
+    - maxAllowedEirpPsd must be -1.[0m[0m
+    - essScPairId must be empty.[0m[0m
+    - ueAssistedPrecodingOptEnabled must be false.[0m[0m
+    - noOfTxAntennas and noOfRxAntennas must be non-zero.[0m[0m
+  - NRCellDU instance that references more than one NRSectorCarrier instance must fulfill following condition: srDetectHighEnabled must be false.[0m[0m
+  - Value can only be changed if administrativeState is LOCKED.[0m[0m
+  - Value can only be changed if administrativeStates of all NRSectorCarrier instances are LOCKED, when number of NRSectorCarrier instances is greater than 1.[0m[0m
+- Usage:[0m[0m
+  - Next cell unlock (effect timing).[0m[0m
+  - References to instances of NRSectorCarrier MO.[0m[0m
+  - If empty, no SectorCarrier instance is used in this cell.[0m[0m
+- Impact, applicability: none returned.[0m[0m
+[0m[0m
+Prerequisite evaluations[0m[0m
+Each one was evaluated in both the change and restore directions, with the same status in each.[0m[0m
+[0m[0m
+| Finding | Status | Detail |[0m[0m
+|---|---|---|[0m[0m
+| Uniqueness across cells | UNRESOLVED | sentence not in the supported predicate grammar |[0m[0m
+| Multi-carrier conditions | UNRESOLVED | sentence not in the supported predicate grammar |[0m[0m
+| srDetectHighEnabled must be false | UNRESOLVED | sentence not in the supported predicate grammar |[0m[0m
+| administrativeState is LOCKED | VIOLATED | condition false |[0m[0m
+| All NRSectorCarrier administrativeStates LOCKED | UNRESOLVED | sentence not in the supported predicate grammar |[0m[0m
+[0m[0m
+Referenced attribute values: [38;5;10madministrativeState = 1 (UNLOCKED)[0m.[0m[0m
+[0m[0m
+Plan summary[0m[0m
+- Status: PARTIAL[0m[0m
+- Summary: PLAN_ONLY = 1[0m[0m
+- plan_id: 4bf718ae0c6b60cb (expires in 1800 s)[0m[0m
+- authorization_blockers: empty. The engine still reports the plan as not executable ("partial plan"), so execution is not possible.[0m[0m
+- Reason from the engine: "Partial plan: derived results are preserved; it can never be executed. Resolve INVALID/PLAN_ONLY items and plan again."[0m[0m
+[0m[0m
+What this means[0m[0m
+- The engine can't serialize a list-of-references attribute, so it generated no write command. This is a capability gap, not a problem with your values.[0m[0m
+- The cell is UNLOCKED. The MOM says nRSectorCarrierRef can only be changed while administrativeState is LOCKED, so that prerequisite is VIOLATED.[0m[0m
+- The uniqueness and same-parameters conditions couldn't be evaluated, so I can't tell whether NRSectorCarrier 27 is already referenced by another cell.[0m[0m
+- I can't apply this plan, and I won't retry with altered values or workarounds.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.75 • Time: 25s
+
+[0m[1G[0m[0m[?25h

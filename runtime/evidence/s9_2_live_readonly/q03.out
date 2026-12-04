@@ -1,0 +1,103 @@
+
+[38;5;141mTelecom Engine agent ready (LIVE, read-only). Describe what you want to read from the node.[0m
+
+[38;5;252m[0m[?25l[?25l[?25l[?25l[0m[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "NRCellCU"
+ ⋮  }
+[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellCU",
+ ⋮    "name_filter": "1687302_3001_0001_10"
+ ⋮  }
+[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "limitUlQualMonSinrMaxFilterEnabled"
+ ⋮  }
+[0m[38;5;244m - Completed in 5.173s[0m
+
+[38;5;244m - Completed in 5.645s[0m
+
+[38;5;244m - Completed in 0.1s[0m
+
+[?25l[0m[?25l[?25l[?25l[0m[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU",
+ ⋮    "name_filter": "1687302_3001_0001_10"
+ ⋮  }
+[0mRunning tool [38;5;141mget_attribute[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU",
+ ⋮    "attribute": "limitUlQualMonSinrMaxFilterEnabled"
+ ⋮  }
+[0mRunning tool [38;5;141mget_attribute[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellCU",
+ ⋮    "attribute": "relaxedRrmMeasEnabled"
+ ⋮  }
+[0m[38;5;244m - Completed in 5.738s[0m
+
+[38;5;244m - Completed in 0.1s[0m
+
+[38;5;244m - Completed in 0.0s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "NRCellDU",
+ ⋮        "attribute": "limitUlQualMonSinrMaxFilterEnabled",
+ ⋮        "value": true,
+ ⋮        "ldn": "ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10",
+ ⋮        "instance": "1687302_3001_0001_10"
+ ⋮      },
+ ⋮      {
+ ⋮        "mo": "NRCellCU",
+ ⋮        "attribute": "relaxedRrmMeasEnabled",
+ ⋮        "value": false,
+ ⋮        "ldn": "ManagedElement=1687302_CGNB_PLGNR02,GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_10",
+ ⋮        "instance": "1687302_3001_0001_10"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 6.882s[0m
+
+[?25l[0m[38;5;141m> [0mBoth attributes already hold the requested values, so the engine returned plan status NO_CHANGE. It gave no plan_id and nothing is executable. The engine's summary is "All requested values already set".[0m[0m
+[0m[0m
+Node: ManagedElement=1687302_CGNB_PLGNR02. The release is MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN, and the model release is the same. The data is live and the model was reused.[0m[0m
+[0m[0m
+Item 0: NRCellDU limitUlQualMonSinrMaxFilterEnabled[0m[0m
+- Disposition: NO_CHANGE[0m[0m
+- Target LDN: GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10[0m[0m
+- Original value: true[0m[0m
+- Requested value: true[0m[0m
+- Validity: VALID, with no reasons.[0m[0m
+- write_command: [38;5;10mlset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ limitUlQualMonSinrMaxFilterEnabled true[0m[0m[0m
+- readback_command: [38;5;10mlget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ ^limitUlQualMonSinrMaxFilterEnabled$[0m[0m[0m
+- restore_command: [38;5;10mlset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ limitUlQualMonSinrMaxFilterEnabled true[0m[0m[0m
+- Capability gaps: none. The capability check reports executable: false.[0m[0m
+- Uncertainties: none.[0m[0m
+[0m[0m
+Item 1: NRCellCU relaxedRrmMeasEnabled[0m[0m
+- Disposition: NO_CHANGE[0m[0m
+- Target LDN: GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_10[0m[0m
+- Original value: false[0m[0m
+- Requested value: false[0m[0m
+- Validity: VALID, with no reasons.[0m[0m
+- write_command: [38;5;10mlset ^ManagedElement=1687302_CGNB_PLGNR02,GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_10$ relaxedRrmMeasEnabled false[0m[0m[0m
+- readback_command: [38;5;10mlget ^ManagedElement=1687302_CGNB_PLGNR02,GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_10$ ^relaxedRrmMeasEnabled$[0m[0m[0m
+- restore_command: [38;5;10mlset ^ManagedElement=1687302_CGNB_PLGNR02,GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_10$ relaxedRrmMeasEnabled false[0m[0m[0m
+- Capability gaps: none. The capability check reports executable: false.[0m[0m
+- Uncertainties: none.[0m[0m
+[0m[0m
+Findings: none in any category (impact, prerequisite, applicability, usage).[0m[0m
+[0m[0m
+Prerequisite evaluations: none, in either the change or restore direction. Referenced attribute values: none.[0m[0m
+[0m[0m
+Authorization blockers: none are listed. Because both items are NO_CHANGE, there is nothing to apply.[0m[0m
+[0m[0m
+The two attributes live on different MOs. limitUlQualMonSinrMaxFilterEnabled is on NRCellDU, not NRCellCU, so I targeted the NRCellDU with the same id.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.40 • Time: 40s
+
+[0m[1G[0m[0m[?25h

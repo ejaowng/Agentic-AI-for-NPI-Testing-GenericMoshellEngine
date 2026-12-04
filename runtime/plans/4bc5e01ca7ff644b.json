@@ -1,0 +1,379 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN",
+ "node_root": "ManagedElement=1687302_CGNB_PLGNR02",
+ "created": 1796417243,
+ "expires": 1796419043,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "NRCellDU",
+    "attribute": "administrativeState",
+    "value": "LOCKED",
+    "instance": "1687302_3001_0001_10"
+   },
+   "class": "GNBDU.NRCellDU",
+   "ldn": "GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10",
+   "attribute": "administrativeState",
+   "type": "enumRef:GNBDU.AdmState",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "1 (UNLOCKED)",
+    "value": 1
+   },
+   "requested": {
+    "value": 0,
+    "enum_label": "LOCKED"
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ administrativeState 0",
+   "readback_command": "lget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ ^administrativeState$",
+   "restore_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ administrativeState 1",
+   "findings": [
+    {
+     "id": "5abad835f4751e91",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "Attribute nRSectorCarrierRef must be set for administrativeState to change to UNLOCKED.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 19810
+     },
+     "mentions": {
+      "attributes": [
+       "nRSectorCarrierRef"
+      ],
+      "classes": []
+     },
+     "predicate": {
+      "form": "requires",
+      "when_after": "UNLOCKED",
+      "cond": [
+       {
+        "ref": "nRSectorCarrierRef",
+        "op": "is_not",
+        "lit": "empty",
+        "ref2": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "20c407f45fa9a971",
+     "kind": "disturbance",
+     "category": "impact",
+     "text": "Changing this attribute to LOCKED causes loss of traffic.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 19810
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": []
+     }
+    },
+    {
+     "id": "f7849aff487a760d",
+     "kind": "reference",
+     "category": "usage",
+     "text": "Set to LOCKED when all UEs have left the cell or timer maxOffloadDurationShutDown expires.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 19810
+     },
+     "mentions": {
+      "attributes": [
+       "maxOffloadDurationShutDown"
+      ],
+      "classes": []
+     }
+    }
+   ],
+   "warnings": [
+    {
+     "type": "impact",
+     "text": "Changing this attribute to LOCKED causes loss of traffic.",
+     "finding_id": "20c407f45fa9a971"
+    },
+    {
+     "type": "uncertainty",
+     "text": "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+    }
+   ],
+   "prerequisites": {
+    "referenced_attribute_values": {
+     "nRSectorCarrierRef": "[1] = nRSectorCarrierRef = GNBDUFunction=16873023001_5GDU_PLGNR02,NRSectorCarrier=26",
+     "maxOffloadDurationShutDown": "90"
+    },
+    "evaluations": [
+     {
+      "finding_id": "5abad835f4751e91",
+      "category": "prerequisite",
+      "text": "Attribute nRSectorCarrierRef must be set for administrativeState to change to UNLOCKED.",
+      "owner": "administrativeState",
+      "how": "model text",
+      "predicate": {
+       "form": "requires",
+       "when_after": "UNLOCKED",
+       "cond": [
+        {
+         "ref": "nRSectorCarrierRef",
+         "op": "is_not",
+         "lit": "empty",
+         "ref2": null
+        }
+       ]
+      },
+      "direction": "change",
+      "status": "NOT_APPLICABLE",
+      "detail": "only for change to UNLOCKED"
+     },
+     {
+      "finding_id": "5abad835f4751e91",
+      "category": "prerequisite",
+      "text": "Attribute nRSectorCarrierRef must be set for administrativeState to change to UNLOCKED.",
+      "owner": "administrativeState",
+      "how": "model text",
+      "predicate": {
+       "form": "requires",
+       "when_after": "UNLOCKED",
+       "cond": [
+        {
+         "ref": "nRSectorCarrierRef",
+         "op": "is_not",
+         "lit": "empty",
+         "ref2": null
+        }
+       ]
+      },
+      "direction": "restore",
+      "status": "SATISFIED",
+      "detail": "condition true"
+     }
+    ],
+    "assessment": "prerequisites are evaluated only where the MOM sentence is in the supported grammar; everything else is UNRESOLVED and disclosed as a warning for operator review (it does not block). Only a VIOLATED prerequisite blocks. Findings are automatic, not proof of completeness."
+   },
+   "capability": {
+    "executable": true,
+    "gaps": []
+   },
+   "uncertainties": [
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "EXECUTABLE"
+  },
+  {
+   "index": 1,
+   "request": {
+    "mo": "NRCellDU",
+    "attribute": "cellBarred",
+    "value": "BARRED",
+    "instance": "1687302_3001_0001_10"
+   },
+   "class": "GNBDU.NRCellDU",
+   "ldn": "GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10",
+   "attribute": "cellBarred",
+   "type": "enumRef:GNBDU.CellBarred",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "1 (NOT_BARRED)",
+    "value": 1
+   },
+   "requested": {
+    "value": 0,
+    "enum_label": "BARRED"
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ cellBarred 0",
+   "readback_command": "lget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ ^cellBarred$",
+   "restore_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ cellBarred 1",
+   "findings": [
+    {
+     "id": "5924af4dd82839bd",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20093
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": []
+     },
+     "predicate": null
+    },
+    {
+     "id": "de11c3c5b1f74169",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20093
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": []
+     },
+     "predicate": null
+    },
+    {
+     "id": "ea423bc4f087c265",
+     "kind": "dependency",
+     "category": "prerequisite",
+     "text": "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL.",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 20093
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": [
+       "NRSectorCarrier"
+      ]
+     },
+     "predicate": null
+    }
+   ],
+   "warnings": [
+    {
+     "type": "unresolved_prerequisite",
+     "direction": "change",
+     "text": "When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell.",
+     "detail": "sentence not in the supported predicate grammar; operator review needed"
+    },
+    {
+     "type": "unresolved_prerequisite",
+     "direction": "restore",
+     "text": "When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell.",
+     "detail": "sentence not in the supported predicate grammar; operator review needed"
+    },
+    {
+     "type": "unresolved_prerequisite",
+     "direction": "change",
+     "text": "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell.",
+     "detail": "sentence not in the supported predicate grammar; operator review needed"
+    },
+    {
+     "type": "unresolved_prerequisite",
+     "direction": "restore",
+     "text": "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell.",
+     "detail": "sentence not in the supported predicate grammar; operator review needed"
+    },
+    {
+     "type": "unresolved_prerequisite",
+     "direction": "change",
+     "text": "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL.",
+     "detail": "sentence not in the supported predicate grammar; operator review needed"
+    },
+    {
+     "type": "unresolved_prerequisite",
+     "direction": "restore",
+     "text": "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL.",
+     "detail": "sentence not in the supported predicate grammar; operator review needed"
+    },
+    {
+     "type": "uncertainty",
+     "text": "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+    }
+   ],
+   "prerequisites": {
+    "referenced_attribute_values": {},
+    "evaluations": [
+     {
+      "finding_id": "5924af4dd82839bd",
+      "category": "prerequisite",
+      "text": "When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar; operator review needed"
+     },
+     {
+      "finding_id": "5924af4dd82839bd",
+      "category": "prerequisite",
+      "text": "When BARRED in a CBRS-managed cell, cell must be configured as a CBRS SCell Only or as a CBRS Downlink Only SCell.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar; operator review needed"
+     },
+     {
+      "finding_id": "de11c3c5b1f74169",
+      "category": "prerequisite",
+      "text": "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar; operator review needed"
+     },
+     {
+      "finding_id": "de11c3c5b1f74169",
+      "category": "prerequisite",
+      "text": "When NOT_BARRED in a CBRS-managed cell, cell must be configured as a CBRS PCell or SCell.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar; operator review needed"
+     },
+     {
+      "finding_id": "ea423bc4f087c265",
+      "category": "prerequisite",
+      "text": "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "change",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar; operator review needed"
+     },
+     {
+      "finding_id": "ea423bc4f087c265",
+      "category": "prerequisite",
+      "text": "Must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL.",
+      "owner": "cellBarred",
+      "how": "model text",
+      "predicate": null,
+      "direction": "restore",
+      "status": "UNRESOLVED",
+      "detail": "sentence not in the supported predicate grammar; operator review needed"
+     }
+    ],
+    "assessment": "prerequisites are evaluated only where the MOM sentence is in the supported grammar; everything else is UNRESOLVED and disclosed as a warning for operator review (it does not block). Only a VIOLATED prerequisite blocks. Findings are automatic, not proof of completeness."
+   },
+   "capability": {
+    "executable": true,
+    "gaps": []
+   },
+   "uncertainties": [
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "EXECUTABLE"
+  }
+ ],
+ "plan_id": "4bc5e01ca7ff644b",
+ "state": {
+  "status": "PLANNED"
+ }
+}

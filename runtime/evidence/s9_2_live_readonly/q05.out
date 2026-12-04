@@ -1,0 +1,67 @@
+
+[38;5;141mTelecom Engine agent ready (LIVE, read-only). Describe what you want to read from the node.[0m
+
+[38;5;252m[0m[?25l[?25l[?25l[0m[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "NRCellDU"
+ ⋮  }
+[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU",
+ ⋮    "name_filter": "1687302_3001_0001_10"
+ ⋮  }
+[0m[38;5;244m - Completed in 5.139s[0m
+
+[38;5;244m - Completed in 5.729s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "NRCellDU",
+ ⋮        "attribute": "cellReservedForOperator",
+ ⋮        "value": "RESERVED",
+ ⋮        "instance": "1687302_3001_0001_10",
+ ⋮        "ldn": "ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 6.25s[0m
+
+[?25l[0m[38;5;141m> [0mPlan a6fc3215f2d94518 is ready for your approval. I haven't changed anything yet.[0m[0m
+[0m[0m
+Plan details[0m[0m
+- Status: PLANNED (live: true, model: reused)[0m[0m
+- Node release and model release: MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN[0m[0m
+- Node: ManagedElement=1687302_CGNB_PLGNR02[0m[0m
+[0m[0m
+Item 0: EXECUTABLE[0m[0m
+- Target LDN: GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10[0m[0m
+- Attribute: cellReservedForOperator (enumRef:GNBDU.CellReservedForOperator)[0m[0m
+- Original value: 1 (NOT_RESERVED)[0m[0m
+- Requested value: 0 (RESERVED)[0m[0m
+- Write command: [38;5;10mlset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ cellReservedForOperator 0[0m[0m[0m
+- Readback command: [38;5;10mlget ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ ^cellReservedForOperator$[0m[0m[0m
+- Restore command: [38;5;10mlset ^ManagedElement=1687302_CGNB_PLGNR02,GNBDUFunction=16873023001_5GDU_PLGNR02,NRCellDU=1687302_3001_0001_10$ cellReservedForOperator 1[0m[0m[0m
+- Validity: VALID, with no reasons listed.[0m[0m
+- Capability gaps: none.[0m[0m
+- Uncertainties: Non-boolean writes are validated offline only (S7 report). The first live use is unverified.[0m[0m
+[0m[0m
+Findings[0m[0m
+- Impact: none[0m[0m
+- Prerequisite: none[0m[0m
+- Applicability: none[0m[0m
+- Usage: none[0m[0m
+[0m[0m
+Prerequisite evaluations: none. referenced_attribute_values: none.[0m[0m
+[0m[0m
+Summary and authorization[0m[0m
+- Summary: 1 EXECUTABLE[0m[0m
+- authorization_blockers: none[0m[0m
+- The plan expires in 1800 seconds.[0m[0m
+[0m[0m
+To execute, reply with explicit approval of plan_id a6fc3215f2d94518.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.21 • Time: 27s
+
+[0m[1G[0m[0m[?25h

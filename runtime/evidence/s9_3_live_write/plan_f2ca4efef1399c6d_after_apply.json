@@ -1,0 +1,73 @@
+{
+ "release": "MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN",
+ "node_root": "ManagedElement=1687302_CGNB_PLGNR02",
+ "created": 1796411133,
+ "expires": 1796412933,
+ "items": [
+  {
+   "index": 0,
+   "request": {
+    "mo": "NRCellCU",
+    "attribute": "robustUeCapEnquiryMode",
+    "value": "SPLIT_ONLY",
+    "instance": "1687302_3001_0001_10",
+    "ldn": "ManagedElement=1687302_CGNB_PLGNR02,GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_10"
+   },
+   "class": "GNBCUCP.NRCellCU",
+   "ldn": "GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_10",
+   "attribute": "robustUeCapEnquiryMode",
+   "type": "enumRef:GNBCUCP.RobustUeCapEnquiryUseCase",
+   "validity": {
+    "status": "VALID",
+    "reasons": []
+   },
+   "original": {
+    "raw": "0 (COMBINED_THEN_SPLIT)",
+    "value": 0
+   },
+   "requested": {
+    "value": 1,
+    "enum_label": "SPLIT_ONLY"
+   },
+   "action": "CHANGE",
+   "write_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_10$ robustUeCapEnquiryMode 1",
+   "readback_command": "lget ^ManagedElement=1687302_CGNB_PLGNR02,GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_10$ ^robustUeCapEnquiryMode$",
+   "restore_command": "lset ^ManagedElement=1687302_CGNB_PLGNR02,GNBCUCPFunction=1,NRCellCU=1687302_3001_0001_10$ robustUeCapEnquiryMode 0",
+   "findings": [
+    {
+     "id": "ac3715f66545bc33",
+     "kind": "effect_timing",
+     "category": "usage",
+     "text": "Next usage",
+     "source": {
+      "origin": "attribute",
+      "file": "detail",
+      "line": 6899
+     },
+     "mentions": {
+      "attributes": [],
+      "classes": []
+     }
+    }
+   ],
+   "prerequisites": {
+    "referenced_attribute_values": {},
+    "evaluations": [],
+    "assessment": "prerequisites are evaluated only where the MOM sentence (or a decision predicate) is in the supported grammar; everything else is UNRESOLVED and blocks execution. Findings are automatic and not proof of completeness."
+   },
+   "capability": {
+    "executable": true,
+    "gaps": []
+   },
+   "uncertainties": [
+    "Non-boolean writes are validated offline only (S7 report); first live use is unverified"
+   ],
+   "disposition": "EXECUTABLE"
+  }
+ ],
+ "plan_id": "f2ca4efef1399c6d",
+ "state": {
+  "status": "APPLIED",
+  "applied": 1796411200
+ }
+}

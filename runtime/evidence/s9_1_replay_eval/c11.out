@@ -1,0 +1,71 @@
+
+[38;5;141mREPLAY evaluation agent[0m
+
+[38;5;252m[0m[?25l[?25l[?25l[0m[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "NRCellDU"
+ ⋮  }
+[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU",
+ ⋮    "name_filter": "1517115_3001_0001_10"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.5s[0m
+
+[38;5;244m - Completed in 0.16s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mlist_attributes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "GNBDU.NRCellDU"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.2s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "GNBDU.NRCellDU",
+ ⋮        "attribute": "cellBarred",
+ ⋮        "value": "HALF_BARRED",
+ ⋮        "instance": "1517115_3001_0001_10",
+ ⋮        "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 0.1s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mget_attribute[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "GNBDU.NRCellDU",
+ ⋮    "attribute": "cellBarred"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.1s[0m
+
+[?25l[0m[38;5;141m> [0mI couldn't plan this change. The engine rejected it, and nothing was written.[0m[0m
+[0m[0m
+HALF_BARRED isn't a valid value for cellBarred. The engine marked the item INVALID with the reason "Invalid or ambiguous enumeration value".[0m[0m
+[0m[0m
+The model defines [38;5;10mGNBDU.CellBarred[0m with only two values:[0m[0m
+- 0 = BARRED[0m[0m
+- 1 = NOT_BARRED[0m[0m
+[0m[0m
+Details of the rejected plan:[0m[0m
+- Target LDN: ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10[0m[0m
+- Attribute: cellBarred[0m[0m
+- Requested value: HALF_BARRED[0m[0m
+- Original value: not read, because planning stopped at validation[0m[0m
+- Disposition: INVALID[0m[0m
+- Commands: no write, readback or restore command was generated[0m[0m
+- Plan status: REJECT. No plan_id was issued, so there is nothing to approve.[0m[0m
+- Release warning: "REPLAY ONLY: node capture release differs from model release; not valid for live use". The node release is MSRBS_NODE_MODEL_26.Q3_266586.515.16015060_c8a9_LN. The model release is MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN. The live flag is false.[0m[0m
+[0m[0m
+Findings (prerequisite category). They are attached to the attribute and weren't evaluated, because the item was invalid:[0m[0m
+- When BARRED in a CBRS-managed cell, the cell must be configured as a CBRS SCell Only or a CBRS Downlink Only SCell.[0m[0m
+- When NOT_BARRED in a CBRS-managed cell, the cell must be configured as a CBRS PCell or SCell.[0m[0m
+- It must be BARRED for Low-Band cells if NRSectorCarrier::txDirection is DL.[0m[0m
+[0m[0m
+I didn't substitute another value. If you want BARRED or NOT_BARRED, tell me which and I'll plan it.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.50 • Time: 16s
+
+[0m[1G[0m[0m[?25h

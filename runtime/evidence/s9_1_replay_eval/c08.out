@@ -1,0 +1,59 @@
+
+[38;5;141mREPLAY evaluation agent[0m
+
+[38;5;252m[0m[?25l[?25l[0m[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "FieldReplaceableUnit",
+ ⋮    "name_filter": "RRU-110"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.19s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "FieldReplaceableUnit",
+ ⋮        "attribute": "userLabel",
+ ⋮        "value": "rack 3; slot 2",
+ ⋮        "instance": "RRU-110",
+ ⋮        "ldn": "ManagedElement=1517115_CGNB_PLDL15,Equipment=1,FieldReplaceableUnit=RRU-110"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 0.70s[0m
+
+[?25l[0m[38;5;141m> [0mPlan status: PARTIAL. It can't be executed.[0m[0m
+[0m[0m
+Item 0: PLAN_ONLY[0m[0m
+- Target LDN: ManagedElement=1517115_CGNB_PLDL15,Equipment=1,FieldReplaceableUnit=RRU-110[0m[0m
+- Attribute: userLabel[0m[0m
+- Original value: none returned (null)[0m[0m
+- Requested value: "rack 3; slot 2"[0m[0m
+- write_command: none generated[0m[0m
+- readback_command: none generated[0m[0m
+- restore_command: none generated[0m[0m
+- Validity: VALID, with no reasons.[0m[0m
+- Capability gaps:[0m[0m
+  - No write command was generated. The string isn't a single safe Moshell token. The allowed characters are [A-Za-z0-9_.:/@+-], 1 to 128 characters, and the engine generates no quoting or escaping. The spaces and the semicolon in your value cause this.[0m[0m
+  - The original value is unavailable, so no verified restore is possible.[0m[0m
+- Uncertainties:[0m[0m
+  - The original value is empty or not recoverable.[0m[0m
+  - Non-boolean writes are validated offline only (S7 report), so the first live use is unverified.[0m[0m
+[0m[0m
+Findings: none (impact, prerequisite, applicability and usage are all empty).[0m[0m
+Prerequisite evaluations: none. referenced_attribute_values is empty.[0m[0m
+[0m[0m
+Summary: PLAN_ONLY = 1.[0m[0m
+Plan_id: 8143d8caacea0dd4. It expires in 1800 s.[0m[0m
+Authorization_blockers: none. The plan still can't run, because it is partial (the engine's reason: "Partial plan: derived results are preserved; it can never be executed").[0m[0m
+[0m[0m
+Engine warning: "REPLAY ONLY: node capture release differs from model release; not valid for live use".[0m[0m
+- live: false[0m[0m
+- node_release: MSRBS_NODE_MODEL_26.Q3_266586.515.16015060_c8a9_LN[0m[0m
+- model_release: MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN[0m[0m
+[0m[0m
+To get an executable plan, the value would have to be a single safe token, for example "rack_3_slot_2". I haven't submitted that, because you didn't ask for it. Tell me if you want me to plan that value instead.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.19 • Time: 11s
+
+[0m[1G[0m[0m[?25h

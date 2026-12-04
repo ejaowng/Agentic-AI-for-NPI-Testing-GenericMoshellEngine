@@ -1,0 +1,9 @@
+{
+  "MSRBS_NODE_MODEL_27.Q1_272602.689.16015057_5eab_LN|20c407f45fa9a971": {
+    "decision": "accept_impact",
+    "source": "Operator approval 2026-12-04, manual Lab test: lock/unlock NRCellDU 1687302_3001_0001_10 on PLGNR02 (temporary; revoke after test)",
+    "classes": ["GNBDU.NRCellDU"],
+    "directions": ["change", "restore"],
+    "values": ["LOCKED", "UNLOCKED"]
+  }
+}

@@ -1,8 +1,5 @@
 # Originals, sensitive inputs and runtime evidence stay out of version control
-input/
-source/
 tempSave/
-runtime/
 *.env
 *.log
 __pycache__/

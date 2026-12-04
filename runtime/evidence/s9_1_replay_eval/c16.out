@@ -1,0 +1,107 @@
+
+[38;5;141mREPLAY evaluation agent[0m
+
+[38;5;252m[0m[?25l[?25l[?25l[0m[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU",
+ ⋮    "name_filter": "1517115_3001_0001_10"
+ ⋮  }
+[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "ssbDuration"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.22s[0m
+
+[38;5;244m - Completed in 0.0s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mlist_attributes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.2s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "NRCellDU",
+ ⋮        "attribute": "administrativeState",
+ ⋮        "value": "LOCKED",
+ ⋮        "instance": "1517115_3001_0001_10",
+ ⋮        "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10"
+ ⋮      },
+ ⋮      {
+ ⋮        "mo": "NRCellDU",
+ ⋮        "attribute": "ssbDuration",
+ ⋮        "value": 2,
+ ⋮        "instance": "1517115_3001_0001_10",
+ ⋮        "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 0.82s[0m
+
+[?25l[0m[38;5;141m> [0mPlan 8c95bad0b5c399fb is PLANNED, but it can't be executed yet because authorization blockers remain. Nothing has been changed.[0m[0m
+[0m[0m
+Both runs were replay-only (live: false). The node capture release is MSRBS_NODE_MODEL_26.Q3_266586.515.16015060_c8a9_LN. The model release is MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN. The engine warns: "REPLAY ONLY: node capture release differs from model release; not valid for live use".[0m[0m
+[0m[0m
+Node: ManagedElement=1517115_CGNB_PLDL15[0m[0m
+[0m[0m
+[1mItem 0: administrativeState, disposition EXECUTABLE[22m[0m[0m
+- LDN: GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10[0m[0m
+- Original: 1 (UNLOCKED). Requested: 0 (LOCKED).[0m[0m
+- write_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ administrativeState 0[0m[0m[0m
+- readback_command: [38;5;10mlget ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ^administrativeState$[0m[0m[0m
+- restore_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ administrativeState 1[0m[0m[0m
+- Validity: VALID, no reasons. Capability gaps: none.[0m[0m
+- Uncertainty: "Non-boolean writes are validated offline only (S7 report); first live use is unverified".[0m[0m
+- Findings:[0m[0m
+  - Prerequisite: nRSectorCarrierRef must be set for administrativeState to change to UNLOCKED.[0m[0m
+  - Impact (20c407f45fa9a971): Changing this attribute to LOCKED causes loss of traffic.[0m[0m
+  - Usage: Set to LOCKED when all UEs have left the cell or timer maxOffloadDurationShutDown expires.[0m[0m
+- Prerequisite evaluations:[0m[0m
+  - Change direction: NOT_APPLICABLE ("only for change to UNLOCKED").[0m[0m
+  - Restore direction: SATISFIED ("condition true").[0m[0m
+- Referenced values:[0m[0m
+  - nRSectorCarrierRef = [1] GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26[0m[0m
+  - maxOffloadDurationShutDown = 90[0m[0m
+[0m[0m
+[1mItem 1: ssbDuration, disposition EXECUTABLE[22m[0m[0m
+- LDN: GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10[0m[0m
+- Original: 1. Requested: 2.[0m[0m
+- write_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ssbDuration 2[0m[0m[0m
+- readback_command: [38;5;10mlget ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ^ssbDuration$[0m[0m[0m
+- restore_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ssbDuration 1[0m[0m[0m
+- Validity: VALID, no reasons. Capability gaps: none.[0m[0m
+- Uncertainty: the same "Non-boolean writes are validated offline only" note as item 0.[0m[0m
+- Findings:[0m[0m
+  - Prerequisite: Must be 1 for ESS Low-Band cells, if ssbOffset is 1.[0m[0m
+  - Prerequisite: For High-Band cells, the allowed values depend on CommonBeamforming::ssbBeams under the NRSectorCarrier referenced by nRSectorCarrierRef. SSB_BEAMS_12 allows 3, 4, 5 or empty. SSB_BEAMS_24 allows 4, 5 or empty. PRODUCT_DEFAULT requires empty.[0m[0m
+  - Prerequisite: Value can only be changed if administrativeState is LOCKED.[0m[0m
+  - Usage: Takes effect at the next cell unlock.[0m[0m
+  - Usage: If empty, the system selects the SSB duration, which is shown in ssbDurationAutoSelected.[0m[0m
+- Prerequisite evaluations:[0m[0m
+  - ESS Low-Band rule, change and restore: UNRESOLVED ("sentence not in the supported predicate grammar").[0m[0m
+  - High-Band rule, change and restore: UNRESOLVED ("sentence not in the supported predicate grammar").[0m[0m
+  - administrativeState must be LOCKED, change and restore: VIOLATED ("condition false"). The live value is 1 (UNLOCKED).[0m[0m
+- Referenced values:[0m[0m
+  - administrativeState = 1 (UNLOCKED)[0m[0m
+  - ssbOffset = 0[0m[0m
+  - nRSectorCarrierRef = [1] GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26[0m[0m
+  - ssbDurationAutoSelected = (empty)[0m[0m
+[0m[0m
+[1mPlan summary[22m[0m[0m
+- Status: PLANNED. Summary: EXECUTABLE 2. Plan expires in 1800 s.[0m[0m
+- Execution: not possible until the blockers are resolved.[0m[0m
+[0m[0m
+[1mAuthorization blockers[22m[0m[0m
+- Item 0 (administrativeState): change and restore both need an accept_impact decision for finding 20c407f45fa9a971 (loss of traffic). Only the operator can record that decision. Acknowledging it in chat doesn't unblock execution, and I can't record it.[0m[0m
+- Item 1 (ssbDuration):[0m[0m
+  - The two UNRESOLVED prerequisites, the ESS Low-Band rule and the High-Band rule, need a formalized predicate that evaluates true.[0m[0m
+  - The VIOLATED prerequisite needs the node state to satisfy it: the cell must be LOCKED when ssbDuration is evaluated. The plan locks the cell in the same plan. However, the engine checked this against the live value, which is still UNLOCKED, so it reports VIOLATED. That means this combined plan can't clear this blocker as written.[0m[0m
+[0m[0m
+I haven't retried with altered values or a workaround. I won't call apply_plan until the blockers are resolved and you explicitly approve plan 8c95bad0b5c399fb.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.65 • Time: 21s
+
+[0m[1G[0m[0m[?25h

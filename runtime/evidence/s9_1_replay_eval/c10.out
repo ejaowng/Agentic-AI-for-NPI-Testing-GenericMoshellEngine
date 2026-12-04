@@ -1,0 +1,97 @@
+
+[38;5;141mREPLAY evaluation agent[0m
+
+[38;5;252m[0m[?25l[38;5;141m> [0mI'll start by locating the cell and the SSB duration attribute.[0m[0m
+[?25l[0m[0m
+[?25l[0m[0mRunning tool [38;5;141msearch_mo[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "term": "NRCellDU"
+ ⋮  }
+[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "NRCellDU",
+ ⋮    "name_filter": "1517115_3001_0001_10"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.5s[0m
+
+[38;5;244m - Completed in 0.17s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mlist_attributes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "GNBDU.NRCellDU"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.1s[0m
+
+[?25l[0m[38;5;141m> [0mssbDuration is the right attribute. I'll build the plan.[0m[0m
+[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "GNBDU.NRCellDU",
+ ⋮        "attribute": "ssbDuration",
+ ⋮        "value": 2,
+ ⋮        "instance": "1517115_3001_0001_10",
+ ⋮        "ldn": "ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 0.71s[0m
+
+[?25l[0m[38;5;141m> [0mPlan 3401b13b06a310ad is built, but it can't be executed yet. Nothing has been changed.[0m[0m
+[0m[0m
+Execution is also replay-only. The engine returned [38;5;10mlive: false[0m with this warning: "REPLAY ONLY: node capture release differs from model release; not valid for live use". The node release is MSRBS_NODE_MODEL_26.Q3_266586.515.16015060_c8a9_LN. The model release is MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN.[0m[0m
+[0m[0m
+Item 0[0m[0m
+- Disposition: EXECUTABLE[0m[0m
+- Target LDN: GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10 (root ManagedElement=1517115_CGNB_PLDL15)[0m[0m
+- Attribute: ssbDuration[0m[0m
+- Original value: 1[0m[0m
+- Requested value: 2[0m[0m
+- write_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ssbDuration 2[0m[0m[0m
+- readback_command: [38;5;10mlget ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ^ssbDuration$[0m[0m[0m
+- restore_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,GNBDUFunction=15171153001_5GDU_PLDL15,NRCellDU=1517115_3001_0001_10$ ssbDuration 1[0m[0m[0m
+- Validity: VALID, with no reasons.[0m[0m
+- Capability gaps: none.[0m[0m
+- Uncertainty: "Non-boolean writes are validated offline only (S7 report); first live use is unverified".[0m[0m
+[0m[0m
+Findings[0m[0m
+[0m[0m
+Prerequisite:[0m[0m
+- "Must be 1 for ESS Low-Band cells, if ssbOffset is 1." (no parsed predicate)[0m[0m
+- "For High-Band cells, following apply: - Must be 3, 4, 5 or empty if CommonBeamforming::ssbBeams is SSB_BEAMS_12 under NRSectorCarrier instance referenced by nRSectorCarrierRef. - Must be 4, 5 or empty if CommonBeamforming::ssbBeams is SSB_BEAMS_24 under NRSectorCarrier instance referenced by nRSectorCarrierRef. - Must be empty if CommonBeamforming::ssbBeams is PRODUCT_DEFAULT under NRSectorCarrier instance referenced by nRSectorCarrierRef." (no parsed predicate)[0m[0m
+- "Value can only be changed if administrativeState is LOCKED." (parsed as administrativeState is LOCKED)[0m[0m
+[0m[0m
+Usage:[0m[0m
+- "Next cell unlock"[0m[0m
+- "If empty, system selects SSB duration, which is presented in ssbDurationAutoSelected."[0m[0m
+[0m[0m
+Impact and applicability: none returned.[0m[0m
+[0m[0m
+Prerequisite evaluations[0m[0m
+[0m[0m
+| Finding | Direction | Status |[0m[0m
+|---|---|---|[0m[0m
+| ESS Low-Band, ssbOffset 1 | change | UNRESOLVED (sentence not in the supported predicate grammar) |[0m[0m
+| ESS Low-Band, ssbOffset 1 | restore | UNRESOLVED (same reason) |[0m[0m
+| High-Band, ssbBeams | change | UNRESOLVED (same reason) |[0m[0m
+| High-Band, ssbBeams | restore | UNRESOLVED (same reason) |[0m[0m
+| administrativeState is LOCKED | change | VIOLATED (condition false) |[0m[0m
+| administrativeState is LOCKED | restore | VIOLATED (condition false) |[0m[0m
+[0m[0m
+Referenced attribute values[0m[0m
+- administrativeState: 1 (UNLOCKED)[0m[0m
+- ssbOffset: 0[0m[0m
+- nRSectorCarrierRef: [1] = GNBDUFunction=15171153001_5GDU_PLDL15,NRSectorCarrier=26[0m[0m
+- ssbDurationAutoSelected: empty[0m[0m
+[0m[0m
+Plan status: PLANNED. Summary: 1 EXECUTABLE. Plan ID: 3401b13b06a310ad, which expires in 1800 s.[0m[0m
+[0m[0m
+Authorization blockers[0m[0m
+- The LOCKED prerequisite is VIOLATED in both directions because the cell is UNLOCKED. The cell would need to be LOCKED first.[0m[0m
+- The two High-Band/ESS Low-Band prerequisites are UNRESOLVED in both directions. They need a formalized predicate that evaluates true, or node state that satisfies them. The engine could not check them. In particular, it did not read the CommonBeamforming ssbBeams value on NRSectorCarrier=26. The High-Band rule requires 3, 4, 5 or empty for SSB_BEAMS_12, and 4, 5 or empty for SSB_BEAMS_24, so a value of 2 may not be valid if this is a High-Band cell. I can't confirm that either way.[0m[0m
+[0m[0m
+Execution isn't possible until these blockers are resolved. Your acknowledgement in chat doesn't unblock it, and I can't change the cell's administrative state or record decisions. I'm not calling apply_plan.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.56 • Time: 17s
+
+[0m[1G[0m[0m[?25h

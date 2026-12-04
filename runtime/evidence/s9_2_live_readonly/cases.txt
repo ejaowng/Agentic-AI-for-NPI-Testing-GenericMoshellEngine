@@ -1,0 +1,7 @@
+q02|Lock NR cell 1687302_3001_0001_10.
+q03|Enable limitUlQualMonSinrMaxFilterEnabled on NR cell 1687302_3001_0001_10 and disable relaxedRrmMeasEnabled on the NRCellCU with the same id.
+q04|Set ailgDlPrbLoadLevel to 3 on NR cell 1687302_3001_0002_10.
+q05|Set cellReservedForOperator to RESERVED on NR cell 1687302_3001_0001_10.
+q06|Set the userLabel of NR cell 1687302_3001_0001_10 to S92-test.
+q07|Set the SSB duration on NR cell 1687302_3001_0001_10 to 2.
+q08|Read nRSectorCarrierRef, bandList and userLabel of NR cell 1687302_3001_0001_10, and the configuredMaxTxPower of its sector carrier.

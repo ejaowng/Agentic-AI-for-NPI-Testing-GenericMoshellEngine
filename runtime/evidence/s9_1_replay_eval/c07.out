@@ -1,0 +1,63 @@
+
+[38;5;141mREPLAY evaluation agent[0m
+
+[38;5;252m[0m[?25l[38;5;141m> [0mI'll start by discovering the instance LDN for that FieldReplaceableUnit.[0m[0m
+[?25l[0m[0mRunning tool [38;5;141mdiscover_instances[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "mo": "FieldReplaceableUnit",
+ ⋮    "name_filter": "RRU-110"
+ ⋮  }
+[0m[38;5;244m - Completed in 0.35s[0m
+
+[?25l[0m[?25l[0m[0mRunning tool [38;5;141mplan_changes[0m with the param[38;5;244m (from mcp server: telecom_engine)[0m
+ ⋮  {
+ ⋮    "changes": [
+ ⋮      {
+ ⋮        "mo": "FieldReplaceableUnit",
+ ⋮        "attribute": "userLabel",
+ ⋮        "value": "RRU110-test",
+ ⋮        "instance": "RRU-110",
+ ⋮        "ldn": "ManagedElement=1517115_CGNB_PLDL15,Equipment=1,FieldReplaceableUnit=RRU-110"
+ ⋮      }
+ ⋮    ]
+ ⋮  }
+[0m[38;5;244m - Completed in 0.42s[0m
+
+[?25l[0m[38;5;141m> [0mPlan status is PARTIAL, so it can never be executed. [38;5;10mapply_plan[0m is not possible for this plan.[0m[0m
+[0m[0m
+Plan ID: d943d6dfe8b73e34 (expires in 1800 s)[0m[0m
+[0m[0m
+Item 0[0m[0m
+- Disposition: PLAN_ONLY[0m[0m
+- Target LDN: ManagedElement=1517115_CGNB_PLDL15,Equipment=1,FieldReplaceableUnit=RRU-110[0m[0m
+- Attribute: userLabel[0m[0m
+- Original value: null (not recoverable)[0m[0m
+- Requested value: RRU110-test[0m[0m
+- write_command: [38;5;10mlset ^ManagedElement=1517115_CGNB_PLDL15,Equipment=1,FieldReplaceableUnit=RRU-110$ userLabel RRU110-test[0m[0m[0m
+- readback_command: [38;5;10mlget ^ManagedElement=1517115_CGNB_PLDL15,Equipment=1,FieldReplaceableUnit=RRU-110$ ^userLabel$[0m[0m[0m
+- restore_command: none generated[0m[0m
+- Validity: VALID, no reasons[0m[0m
+- Capability gap: "Original value unavailable: no verified restore possible"[0m[0m
+- Uncertainties:[0m[0m
+  - "Original value empty/not recoverable"[0m[0m
+  - "Non-boolean writes are validated offline only (S7 report); first live use is unverified"[0m[0m
+[0m[0m
+Findings: none in any category (impact, prerequisite, applicability, usage).[0m[0m
+[0m[0m
+Prerequisite evaluations: none. The [38;5;10mreferenced_attribute_values[0m are empty.[0m[0m
+[0m[0m
+Summary: PLAN_ONLY = 1[0m[0m
+Authorization blockers: none listed. The plan is still not executable because it is partial.[0m[0m
+Engine reason: "Partial plan: derived results are preserved; it can never be executed. Resolve INVALID/PLAN_ONLY items and plan again."[0m[0m
+[0m[0m
+Environment:[0m[0m
+- live: false[0m[0m
+- node_release: MSRBS_NODE_MODEL_26.Q3_266586.515.16015060_c8a9_LN[0m[0m
+- model_release: MSRBS_NODE_MODEL_27.Q1_268597.668.16015064_0f1c_LN[0m[0m
+- Warning: "REPLAY ONLY: node capture release differs from model release; not valid for live use"[0m[0m
+[0m[0m
+The item is PLAN_ONLY for two reasons. The engine could not read an original userLabel value, so it can't generate a restore command. The node data is also replay-only because the node and model releases differ. I won't retry with altered values or workarounds.[0m[0m
+[38;5;8m
+ ▸ Credits: 0.20 • Time: 9s
+
+[0m[1G[0m[0m[?25h
